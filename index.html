@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>モアイ帳</title>
+
+  <!-- PWA / スマホアプリ化設定 -->
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="モアイ帳" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%E3%83%A2%E3%82%A2%E3%82%A4%E5%B8%B3%22%2C%22short_name%22%3A%22%E3%83%A2%E3%82%A2%E3%82%A4%E5%B8%B3%22%2C%22description%22%3A%22%E3%83%A2%E3%82%A2%E3%82%A4%E3%81%AE%E3%81%8A%E9%87%91%E3%83%BB%E5%A0%B4%E6%89%80%E3%83%BB%E5%86%99%E7%9C%9F%E3%83%BBLINE%E9%80%9A%E7%9F%A5%E3%82%92%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A6%E7%AE%A1%E7%90%86%22%2C%22start_url%22%3A%22./%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8fafc%22%2C%22theme_color%22%3A%22%230d9488%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAHFklEQVR4nO3dvY4cRRSG4TOrTWyBRQQRV8Pegi/AsS0RriVEhJDY0BKOfQF7C%2BZmsIREZq0tNlyitnrH3V2n/uvUeZ8IidmeRnxfnerp%2BTnJYL7984%2BH3ucwg7uX1z/2PgcLTj2fnLDXQfj1Lls/IaHHSJpNAILfBqt/nOoTgOBjZNUmAMFvj9U/XvEJQPBhyUXJgxH%2Bflj90xSZAAQfVmVPAMLfH6t/uqwCEH5Yl1wAwo8ZJBWA8I%2BD7U%2Be6AIQfswkqgCEH7NRF4DwY0aqAhD%2BMbH/zxcsAOHHzIq%2BFQKw5rAArP6Y3W4BCD88YAtkFBfAZWwWgNUfXjAB4NpXBWD1hydMALj2qACs/vCGCQDXvhSA1R8eMQHgGgWAaxcibH/gFxMArlEAuHYSmW8LdPH3P71PYVofb95M9Sa8qQpA8NuZpQinGcJP8PuxXgTTBSD447BaBLMXwYR/LN9d//yh9zmkMFkAwj8miyUwVwDCPzZrJTBVAMJvg6USmCoAUJqZArD622JlCpgpAFCDiQKw%2BttkYQqYKABQy/B3gmus/n/9/tuXf/7pl1%2BLH5/zeGzku8SuCrD%2BH32uZQC9ncfIBWALBNfcFOBotdP8e85jTm4KAGyhAHDNTQFCF3WtLj45j7G4KQCwxdXLoAsvr7%2BPch4jvwzqsgBoa%2BQCsAWCaxQArlEAuEYB4BoFgGsUAK5RALhGAeAaBYBrFACuUQC4RgHg2mXvEwj5ePOm9ylgYkwAuEYB4BoFgGvDXwMANTx7e/NBhALAmSX4CwoAF86Dv6AAmNpe8BcUAFMKBX9BATANbejXKADMSgn8OQqA6tZBvXt5nfQdQSXCvoUCoKlaQU5FARr679036sc%2BffG54plgQQEqigl86G8pRB0UoIKc4IeOSRHKogAF1Qj%2B3nNQhDIoQAEtgr/3nBQhDwXIFBv%2BJ8/fBx9zf3sV9fyUIB0FyKAJvybwob8JFYISpKMACWoFP3SsoyKwJUpDASKFwh8KvmZ7s3cMbREogR4FiJAa/pg9/fnjt4755Pl7SlAInwkuZCuo97dX0eHXHqPkFsszJoDS3uq/F/zSlmOun%2B9oS8QU0GECKPQOf%2Bj4e9Ogx/0Ja5gAAdoQ1Q7%2B1nNptkFMgmNMgETr8LUM/1roYhlhFOBAzNZnBGyF4lGASDF3aUttPY6Oc/78o5ZzVBRgh2bV1IQ/twSa42i2YEyBbRQggnZ1PQ9raglSj8MU0KMAG3JX/62/jy3B1uOPzospkIYCKMWuqjkliA3/FqaADgVIoH3ZM6UEOeHv9XKsZRSgspgSlFj5EYcCnKn5gfY1zQVuq3PxjAIolLjre1SCkuHn7nAcCtCQdjvEKt0OBWgsFG7C3xYF6GAv5IS/PQrQCWEfA58HqKjE3d8FhamDCQDXKABcYwtUUWjbcr7lYZvTHhNAwdLNpRE%2BqmkJBTgz%2BwfIZ//vi8UWqCJeBRofEyDBqNugUc9rZBRAydp%2B2tr59lJ8C3T38vqHnL9/9vbm31Lnkurpi8%2BqL8LVfG9/6HliHh86nxD2/1/LKkBu2JXH7F6Ixf3tlYltBqu/XlQBagR%2BVKWmQAus/umCBfAUeo3zKdC7BLE/p4THdgtA8PenQKmtUOmXNvfCz%2Bq/71EBCL3eugS9pgB3ffNdihD8I5prARHd73eVEjN9WP2PXRD%2BsL0Q9fjpopgf5SD8YaeHh4fve59EwDAvgx5Ngtq/FhN7/JHC/%2BztTe9T2MWd4EL2pkHuRNg7Bnv%2BMpgAkXr%2BTrD2GCOt/iJjTwAKkKD1L8UvNOUZLfwiYxeAt0MnWEKm%2BbryEkWwGnwLKEAGzUukKT9hFLu/J/zpKEAm7X2CRemLV8KfhwIUoNkS1XpO5KEABbUoAsEviwJUUKMIBL8OClBRzie%2BCHwbFKAhQj0e3goB1ygAXKMAcI0CwDUKANcsFIBPrBk28jtBRWwUAKiGAsA1KwVgG2TQ6NsfETsFAKqwVACmgCEWVn8RWwUQoQQmWAm/iL0CiFCCoVkKv4jNAohQgiFZC7%2BI3QKIUIKhWAy/iO0CiFCCIVgNv4j9AohQgq4sh//Tq9enWT4RtpRguG%2BRm5Xl4K/NUoDFehpQhsJmCf3abAVYa741GuEnXhFnhmsAIBkFKIhf27Hj06vXJxEKAOcoAFyjAHBn2f6IUIDiuA6whQLAlfXqL0IB4BwFgBvnq78IBYBzFKACLoTHs7X6i1AAOEcBML291V%2BEAmByR%2BEXoQBwjgJgWqHVX4QCYFKa8ItQAExIG34RCoDJxIRfhAJgIrHhF6EAmERK%2BEUoACaQGn4RCgDjcsIvQgFgWG74Reb%2BYixMqkTwF0wAmFIy/CJMgCr4isTySgd/QQEwtFrBX1AADKl28BcUAENpFfwFBUB3rUO/RgEK4wL4WM%2Bwb/kfVonVZY9s3XAAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image/png%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+    }
+    .safe-pt { padding-top: calc(0.75rem + var(--safe-top)); }
+    .safe-pb { padding-bottom: calc(0.5rem + var(--safe-bottom)); }
+    .main-pb { padding-bottom: calc(5.5rem + var(--safe-bottom)); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-fade { animation: fadeIn 0.18s ease-out; }
+    .animate-slide-up { animation: slideUp 0.22s ease-out; }
+    .spin { animation: spin 0.9s linear infinite; }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    /* スクロールバー非表示（スッキリ表示） */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen select-none">
+
+  <!-- ==================== ヘッダー ==================== -->
+  <header class="sticky top-0 z-30 bg-teal-600 text-white shadow-md safe-pt pb-3 px-4">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg font-bold leading-tight tracking-tight truncate">モアイ帳</h1>
+          <p id="headerSubtitle" class="text-[11px] text-teal-100 leading-tight truncate">同期中...</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- 未払い合計タップ可能エリア -->
+        <button id="unpaidSummaryBtn" type="button"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shadow-sm transition active:scale-95 bg-white/20 text-white">
+          <span id="unpaidDot" class="w-2 h-2 rounded-full bg-teal-200"></span>
+          <span id="unpaidSummaryText">未払い確認中</span>
+        </button>
+
+        <!-- 手動同期ボタン -->
+        <button id="refreshBtn" type="button" aria-label="最新データを取得"
+          class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition active:scale-95">
+          <svg id="refreshIcon" class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== メインコンテンツ ==================== -->
+  <main class="max-w-xl mx-auto px-4 pt-4 main-pb">
+    <!-- 初期ローディング -->
+    <div id="initialLoader" class="py-20 flex flex-col items-center justify-center text-slate-400 gap-3">
+      <div class="w-10 h-10 border-4 border-teal-200 border-t-teal-600 rounded-full spin"></div>
+      <p class="text-sm font-medium">モアイ帳データを読み込んでいます...</p>
+    </div>
+
+    <!-- エラーバナー -->
+    <div id="errorBanner" class="hidden mb-4 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">
+      <p class="font-bold mb-1">データの読み込みに失敗しました</p>
+      <p id="errorBannerMsg" class="text-xs text-rose-600 mb-3"></p>
+      <button type="button" onclick="loadData(true)"
+        class="px-3.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold active:scale-95">
+        再読み込みする
+      </button>
+    </div>
+
+    <!-- タブ1: モアイ一覧 -->
+    <section id="tabMeetings" class="hidden space-y-4"></section>
+
+    <!-- タブ2: メンバー管理 -->
+    <section id="tabMembers" class="hidden space-y-4"></section>
+  </main>
+
+  <!-- ==================== 下部ナビゲーション ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 safe-pb pt-1.5 px-4">
+    <div class="max-w-xl mx-auto grid grid-cols-3 gap-1">
+      <button type="button" data-nav="meetings"
+        class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-teal-600 font-bold transition">
+        <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span class="text-[11px]">モアイ一覧</span>
+      </button>
+
+      <button type="button" id="openNewMeetingBtn"
+        class="flex flex-col items-center justify-center py-1 rounded-xl transition active:scale-95">
+        <div class="w-11 h-11 -mt-5 rounded-full bg-teal-600 text-white shadow-lg shadow-teal-600/30 flex items-center justify-center border-4 border-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-bold text-teal-700 mt-0.5">モアイ登録</span>
+      </button>
+
+      <button type="button" data-nav="members"
+        class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-medium transition">
+        <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="text-[11px]">メンバー</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== モアイ詳細ビュー ==================== -->
+  <div id="meetingDetailOverlay" class="hidden fixed inset-0 z-40 bg-slate-50 overflow-y-auto animate-fade">
+    <div id="meetingDetailContent" class="max-w-xl mx-auto min-h-screen pb-12"></div>
+  </div>
+
+  <!-- ==================== モアイ登録・編集モーダル ==================== -->
+  <div id="meetingFormModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl animate-slide-up">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0">
+        <h2 id="meetingFormTitle" class="text-base font-bold text-slate-800">モアイを新規登録</h2>
+        <button type="button" onclick="closeMeetingForm()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="meetingForm" class="overflow-y-auto px-5 py-4 space-y-4 text-sm select-text">
+        <input type="hidden" id="fMeetingId" />
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">開催日 <span class="text-rose-500">*</span></label>
+            <input type="date" id="fDate" required
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">時間</label>
+            <input type="time" id="fTime"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">お店の場所・名前 <span class="text-rose-500">*</span></label>
+          <input type="text" id="fPlace" required placeholder="例：居酒屋〇〇 沖縄市店"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-500 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">GoogleマップのURL（任意）</label>
+          <input type="url" id="fMapUrl" placeholder="https://maps.app.goo.gl/..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-500 focus:outline-none" />
+          <p class="text-[11px] text-slate-400 mt-1">※空欄でもお店の名前から自動でGoogleマップを表示します</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">モアイ代（円） <span class="text-rose-500">*</span></label>
+            <input type="number" id="fAmount" required min="0" step="500" placeholder="10000"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">受取人</label>
+            <select id="fRecipient"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-500 focus:outline-none">
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">メモ</label>
+          <textarea id="fMemo" rows="3" placeholder="例：次回幹事、お店のおすすめ、出来事など"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-500 focus:outline-none resize-none"></textarea>
+        </div>
+
+        <!-- 写真アップロード -->
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">その日のモアイ写真（Googleドライブへ自動保存）</label>
+          <div id="fPhotoPreviewWrap" class="hidden relative mb-2 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+            <img id="fPhotoPreview" src="" alt="プレビュー" class="w-full h-44 object-cover" />
+            <button type="button" id="fPhotoClearBtn"
+              class="absolute top-2 right-2 px-2.5 py-1 rounded-full bg-black/65 text-white text-xs font-bold">
+              写真を削除
+            </button>
+          </div>
+          <label class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl border-2 border-dashed border-teal-300 bg-teal-50/50 text-teal-700 font-bold text-xs cursor-pointer active:scale-[0.99] transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span id="fPhotoBtnLabel">写真を選択 / カメラで撮影</span>
+            <input type="file" id="fPhotoInput" accept="image/*" class="hidden" />
+          </label>
+        </div>
+
+        <!-- LINE通知設定＋プレビュー -->
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2.5">
+          <label class="flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-[#06C755] text-white font-black text-[10px] flex items-center justify-center">LINE</span>
+              <span class="text-xs font-bold text-emerald-900">モアイのグループLINEに通知する</span>
+            </div>
+            <input type="checkbox" id="fSendLine" class="w-5 h-5 accent-[#06C755] rounded" />
+          </label>
+          <div id="linePreviewBox" class="p-3 rounded-xl bg-white/90 border border-emerald-200/80 text-[11px] leading-relaxed text-slate-700 whitespace-pre-line font-mono"></div>
+        </div>
+
+        <div class="pt-1 pb-2 flex gap-2.5">
+          <button type="button" onclick="closeMeetingForm()"
+            class="flex-1 py-3 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm active:scale-95 transition">
+            キャンセル
+          </button>
+          <button type="submit"
+            class="flex-[2] py-3 rounded-xl bg-teal-600 text-white font-bold text-sm shadow-md shadow-teal-600/20 active:scale-95 transition">
+            保存する
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== メンバー登録・編集モーダル ==================== -->
+  <div id="memberFormModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl animate-slide-up">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <h2 id="memberFormTitle" class="text-base font-bold text-slate-800">メンバーを追加</h2>
+        <button type="button" onclick="closeMemberForm()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="memberForm" class="p-5 space-y-4 text-sm select-text">
+        <input type="hidden" id="mMemberId" />
+
+        <div class="flex flex-col items-center gap-3">
+          <div id="mAvatarPreviewBox" class="w-24 h-24 rounded-full bg-teal-50 border-2 border-teal-200 overflow-hidden flex items-center justify-center text-teal-600 font-bold text-2xl">
+            <span id="mAvatarFallback">顔</span>
+            <img id="mAvatarPreview" src="" alt="" class="hidden w-full h-full object-cover" />
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="px-3.5 py-2 rounded-xl bg-teal-50 text-teal-700 font-bold text-xs cursor-pointer active:scale-95">
+              顔写真を選択
+              <input type="file" id="mAvatarInput" accept="image/*" class="hidden" />
+            </label>
+            <button type="button" id="mAvatarClearBtn" class="hidden px-3 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">
+              削除
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">メンバー名 <span class="text-rose-500">*</span></label>
+          <input type="text" id="mName" required placeholder="例：としゆき"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-500 focus:outline-none" />
+        </div>
+
+        <div class="pt-1 flex gap-2.5">
+          <button type="button" onclick="closeMemberForm()"
+            class="flex-1 py-3 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm">
+            キャンセル
+          </button>
+          <button type="submit"
+            class="flex-[2] py-3 rounded-xl bg-teal-600 text-white font-bold text-sm shadow-md shadow-teal-600/20">
+            保存する
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 未払い一覧モーダル ==================== -->
+  <div id="unpaidModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl max-h-[85vh] flex flex-col shadow-2xl animate-slide-up">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          <h2 class="text-base font-bold text-slate-800">未払いがあるモアイ一覧</h2>
+        </div>
+        <button type="button" onclick="closeUnpaidModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="unpaidModalBody" class="overflow-y-auto p-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 地図モーダル ==================== -->
+  <div id="mapModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl animate-slide-up">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+        <div class="min-w-0 pr-2">
+          <p class="text-[11px] font-bold text-teal-600">Googleマップ</p>
+          <h3 id="mapModalTitle" class="text-sm font-bold text-slate-800 truncate"></h3>
+        </div>
+        <button type="button" onclick="closeMapModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="w-full h-72 sm:h-80 bg-slate-100 relative">
+        <iframe id="mapIframe" src="" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+
+      <div class="p-4 flex gap-2.5 safe-pb">
+        <a id="mapExternalLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="flex-[2] py-3 px-4 rounded-xl bg-teal-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+          Googleマップアプリで開く
+        </a>
+        <button type="button" id="mapCopyBtn"
+          class="flex-1 py-3 px-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition">
+          URLをコピー
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 画像拡大ライトボックス ==================== -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-[60] bg-black/92 flex flex-col items-center justify-center p-4 animate-fade" onclick="closeLightbox(event)">
+    <div class="w-full max-w-2xl flex items-center justify-between text-white mb-3 safe-pt">
+      <p id="lightboxCaption" class="text-sm font-bold truncate pr-3"></p>
+      <button type="button" onclick="closeLightbox()" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <img id="lightboxImg" src="" alt="" class="max-h-[78vh] max-w-full rounded-xl object-contain shadow-2xl" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- ==================== 処理中オーバーレイ ==================== -->
+  <div id="savingOverlay" class="hidden fixed inset-0 z-[70] bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl px-6 py-5 shadow-xl flex flex-col items-center gap-3 max-w-xs w-full">
+      <div class="w-9 h-9 border-4 border-teal-100 border-t-teal-600 rounded-full spin"></div>
+      <p id="savingOverlayText" class="text-sm font-bold text-slate-700 text-center">保存しています...</p>
+    </div>
+  </div>
+
+  <!-- ==================== トースト通知 ==================== -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[80] px-4 py-2.5 rounded-full bg-slate-800/95 text-white text-xs font-bold shadow-lg whitespace-nowrap animate-fade"></div>
+
+  <script>
+    // =========================================================================
+    // 設定（Google Apps Script ウェブアプリURL）
+    // =========================================================================
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbx1kEvAr9eVtiPPFREMwtjEalQ96TANxkVx6cCvLorJcE6P1Gj1iEq5LyHoFpdNrZt66g/exec';
+
+    // アプリ状態
+    const state = {
+      members: [],
+      meetings: [],
+      currentTab: 'meetings',
+      activeMeetingId: null,
+      // フォーム一時画像データ
+      meetingPhotoBase64: null,
+      meetingPhotoExistingUrl: '',
+      memberAvatarBase64: null,
+      memberAvatarExistingUrl: '',
+      currentMapUrl: ''
+    };
+
+    // =========================================================================
+    // ユーティリティ関数
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeDate(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const slash = s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+      if (slash) {
+        return `${slash[1]}-${slash[2].padStart(2, '0')}-${slash[3].padStart(2, '0')}`;
+      }
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Tokyo',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(d);
+      }
+      return s;
+    }
+
+    function normalizeTime(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      const hm = s.match(/^(\d{1,2}):(\d{2})/);
+      if (hm) return `${hm[1].padStart(2, '0')}:${hm[2]}`;
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return new Intl.DateTimeFormat('ja-JP', {
+          timeZone: 'Asia/Tokyo',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).format(d);
+      }
+      return s;
+    }
+
+    function formatDisplayDate(dateStr) {
+      const norm = normalizeDate(dateStr);
+      if (!norm) return '日付未設定';
+      const parts = norm.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return norm;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
+      return `${parts[0]}年${parts[1]}月${parts[2]}日(${weekdays[d.getDay()]})`;
+    }
+
+    function getTodayJST() {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Tokyo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date());
+    }
+
+    function formatYen(amount) {
+      return '¥' + (Number(amount) || 0).toLocaleString('ja-JP');
+    }
+
+    function getMemberById(id) {
+      return state.members.find(m => String(m.id) === String(id)) || null;
+    }
+
+    function getUnpaidMembersForMeeting(meeting) {
+      const payments = meeting.payments || {};
+      return state.members.filter(m =>
+        String(m.id) !== String(meeting.recipientId) && !payments[m.id]
+      );
+    }
+
+    function getPayersForMeeting(meeting) {
+      return state.members.filter(m => String(m.id) !== String(meeting.recipientId));
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function showSaving(text = '保存しています...') {
+      document.getElementById('savingOverlayText').textContent = text;
+      document.getElementById('savingOverlay').classList.remove('hidden');
+    }
+
+    function hideSaving() {
+      document.getElementById('savingOverlay').classList.add('hidden');
+    }
+
+    // 画像リサイズ＆JPEG圧縮（スマホ高画質写真を高速アップロード可能にする）
+    function compressImage(file, maxSide = 1200, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('画像の読み込みに失敗しました'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('画像形式に対応していません'));
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) {
+                h = Math.round((h * maxSide) / w);
+                w = maxSide;
+              } else {
+                w = Math.round((w * maxSide) / h);
+                h = maxSide;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // GAS 通信
+    // =========================================================================
+    async function loadData(isManual = false) {
+      const refreshIcon = document.getElementById('refreshIcon');
+      refreshIcon.classList.add('spin');
+      document.getElementById('errorBanner').classList.add('hidden');
+
+      try {
+        const res = await fetch(`${GAS_URL}?t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        if (!res.ok) throw new Error(`HTTPエラー: ${res.status}`);
+        const json = await res.json();
+        if (json.status !== 'ok') throw new Error(json.message || 'データ取得エラー');
+
+        state.members = (json.members || []).map(m => ({
+          id: String(m.id),
+          name: String(m.name || ''),
+          avatarUrl: String(m.avatarUrl || '')
+        }));
+
+        state.meetings = (json.meetings || []).map(mt => ({
+          id: String(mt.id),
+          date: normalizeDate(mt.date),
+          time: normalizeTime(mt.time),
+          place: String(mt.place || ''),
+          mapUrl: String(mt.mapUrl || ''),
+          amount: Number(mt.amount) || 0,
+          recipientId: String(mt.recipientId || ''),
+          memo: String(mt.memo || ''),
+          photoUrl: String(mt.photoUrl || ''),
+          payments: (mt.payments && typeof mt.payments === 'object') ? mt.payments : {}
+        }));
+
+        sortMeetings();
+        document.getElementById('initialLoader').classList.add('hidden');
+        renderAll();
+
+        if (isManual) showToast('最新データに更新しました');
+      } catch (err) {
+        console.error(err);
+        document.getElementById('initialLoader').classList.add('hidden');
+        document.getElementById('errorBannerMsg').textContent = err.message || '通信状況を確認してください。';
+        document.getElementById('errorBanner').classList.remove('hidden');
+        document.getElementById('headerSubtitle').textContent = '同期エラー';
+      } finally {
+        refreshIcon.classList.remove('spin');
+      }
+    }
+
+    async function postGas(action, payload) {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, payload }),
+        redirect: 'follow'
+      });
+      if (!res.ok) throw new Error(`通信エラー (${res.status})`);
+      const json = await res.json();
+      if (json.status !== 'ok') throw new Error(json.message || '保存に失敗しました');
+      return json.data;
+    }
+
+    function sortMeetings() {
+      state.meetings.sort((a, b) => {
+        const da = `${a.date || ''} ${a.time || '00:00'}`;
+        const db = `${b.date || ''} ${b.time || '00:00'}`;
+        return db.localeCompare(da);
+      });
+    }
+
+    // =========================================================================
+    // レンダリング
+    // =========================================================================
+    function renderAll() {
+      renderHeaderStats();
+      renderMeetingsTab();
+      renderMembersTab();
+      switchTab(state.currentTab, false);
+      if (state.activeMeetingId) {
+        const exists = state.meetings.some(m => m.id === state.activeMeetingId);
+        if (exists) {
+          renderMeetingDetail(state.activeMeetingId);
+        } else {
+          closeMeetingDetail();
+        }
+      }
+    }
+
+    function renderHeaderStats() {
+      document.getElementById('headerSubtitle').textContent =
+        `メンバー ${state.members.length}名 ・ 記録 ${state.meetings.length}回`;
+
+      let totalUnpaid = 0;
+      state.meetings.forEach(m => {
+        totalUnpaid += getUnpaidMembersForMeeting(m).length;
+      });
+
+      const btn = document.getElementById('unpaidSummaryBtn');
+      const dot = document.getElementById('unpaidDot');
+      const text = document.getElementById('unpaidSummaryText');
+
+      if (totalUnpaid > 0) {
+        btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shadow-sm transition active:scale-95 bg-rose-500 text-white ring-2 ring-white/40';
+        dot.className = 'w-2 h-2 rounded-full bg-white animate-pulse';
+        text.textContent = `未払い合計 ${totalUnpaid}件`;
+      } else {
+        btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shadow-sm transition active:scale-95 bg-white/20 text-white';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-300';
+        text.textContent = '未払いなし';
+      }
+    }
+
+    function avatarHtml(member, sizeClass = 'w-8 h-8 text-xs', clickable = true) {
+      if (!member) {
+        return `<div class="${sizeClass} rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold shrink-0">?</div>`;
+      }
+      const initial = escapeHtml((member.name || '?').slice(0, 1));
+      if (member.avatarUrl) {
+        const clickAttr = clickable
+          ? `data-lightbox-src="${escapeHtml(member.avatarUrl)}" data-lightbox-caption="${escapeHtml(member.name)}" class="${sizeClass} rounded-full object-cover border border-slate-200 shrink-0 cursor-zoom-in"`
+          : `class="${sizeClass} rounded-full object-cover border border-slate-200 shrink-0"`;
+        return `<img src="${escapeHtml(member.avatarUrl)}" alt="${escapeHtml(member.name)}" loading="lazy" ${clickAttr} />`;
+      }
+      return `<div class="${sizeClass} rounded-full bg-teal-100 text-teal-700 border border-teal-200 flex items-center justify-center font-bold shrink-0">${initial}</div>`;
+    }
+
+    function renderMeetingsTab() {
+      const container = document.getElementById('tabMeetings');
+
+      if (state.members.length === 0 && state.meetings.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-7 text-center border border-slate-100 shadow-sm space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-800 mb-1">ようこそ「モアイ帳」へ！</h2>
+              <p class="text-xs text-slate-500 leading-relaxed">まずは「メンバー」タブからモアイ仲間の名前と顔写真を登録しましょう。登録後、モアイの開催記録や支払いチェックができるようになります。</p>
+            </div>
+            <button type="button" onclick="switchTab('members')"
+              class="w-full py-3 rounded-xl bg-teal-600 text-white font-bold text-sm shadow-md shadow-teal-600/20 active:scale-95 transition">
+              メンバーを登録する
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.meetings.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-7 text-center border border-slate-100 shadow-sm space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-800 mb-1">まだモアイの記録がありません</h2>
+              <p class="text-xs text-slate-500">下の「＋ モアイ登録」ボタンから最初のモアイを登録してみましょう！</p>
+            </div>
+            <button type="button" onclick="openMeetingForm()"
+              class="w-full py-3 rounded-xl bg-teal-600 text-white font-bold text-sm shadow-md shadow-teal-600/20 active:scale-95 transition">
+              最初のモアイを登録する
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.meetings.map(m => {
+        const recipient = getMemberById(m.recipientId);
+        const payers = getPayersForMeeting(m);
+        const unpaid = getUnpaidMembersForMeeting(m);
+        const paidCount = payers.length - unpaid.length;
+        const progress = payers.length > 0 ? Math.round((paidCount / payers.length) * 100) : 100;
+        const caption = `${formatDisplayDate(m.date)} ${m.place}`;
+
+        const statusBadge = unpaid.length > 0
+          ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500 text-white shadow-sm">未払い ${unpaid.length}名</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-white shadow-sm">全員支払済</span>`;
+
+        const thumbHtml = m.photoUrl
+          ? `<div class="relative h-44 bg-slate-200 overflow-hidden">
+               <img src="${escapeHtml(m.photoUrl)}" alt="${escapeHtml(m.place)}" loading="lazy"
+                 data-lightbox-src="${escapeHtml(m.photoUrl)}" data-lightbox-caption="${escapeHtml(caption)}"
+                 class="w-full h-full object-cover cursor-zoom-in" />
+               <div class="absolute top-3 left-3 flex items-center gap-1.5 pointer-events-none">
+                 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/60 text-white backdrop-blur-xs">
+                   ${escapeHtml(formatDisplayDate(m.date))}${m.time ? ' ' + escapeHtml(m.time) : ''}
+                 </span>
+               </div>
+               <div class="absolute top-3 right-3 pointer-events-none">${statusBadge}</div>
+               <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/50 text-white text-[10px] pointer-events-none">タップで拡大</span>
+             </div>`
+          : `<div class="px-4 pt-4 pb-1 flex items-center justify-between gap-2">
+               <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">
+                 ${escapeHtml(formatDisplayDate(m.date))}${m.time ? ' ' + escapeHtml(m.time) : ''}
+               </span>
+               ${statusBadge}
+             </div>`;
+
+        return `
+          <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/70 transition active:scale-[0.99]">
+            ${thumbHtml}
+            <div class="p-4 space-y-3 cursor-pointer" data-open-meeting="${escapeHtml(m.id)}">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h3 class="text-base font-bold text-slate-800 leading-snug truncate">${escapeHtml(m.place || '場所未設定')}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">モアイ代：<span class="font-bold text-slate-700">${formatYen(m.amount)}</span></p>
+                </div>
+                <button type="button" data-open-map="${escapeHtml(m.id)}"
+                  class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-teal-50 text-teal-700 font-bold text-xs border border-teal-200/70 active:scale-95 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  地図
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100 gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${avatarHtml(recipient, 'w-8 h-8 text-xs', true)}
+                  <div class="min-w-0">
+                    <p class="text-[10px] font-bold text-amber-600 leading-none">👑 受取人</p>
+                    <p class="text-xs font-bold text-slate-800 truncate mt-0.5">${escapeHtml(recipient ? recipient.name : '未設定')}</p>
+                  </div>
+                </div>
+
+                <div class="w-28 shrink-0">
+                  <div class="flex justify-between text-[10px] font-bold mb-1">
+                    <span class="text-slate-500">支払状況</span>
+                    <span class="${unpaid.length > 0 ? 'text-rose-600' : 'text-emerald-600'}">${paidCount}/${payers.length}人</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="h-full rounded-full ${unpaid.length > 0 ? 'bg-amber-400' : 'bg-emerald-500'}" style="width:${progress}%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderMembersTab() {
+      const container = document.getElementById('tabMembers');
+      const headerHtml = `
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-800">モアイメンバー</h2>
+            <p class="text-xs text-slate-500">現在 ${state.members.length}名登録されています（写真タップで拡大）</p>
+          </div>
+          <button type="button" onclick="openMemberForm()"
+            class="px-3.5 py-2 rounded-xl bg-teal-600 text-white font-bold text-xs shadow-sm active:scale-95 transition flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            メンバー追加
+          </button>
+        </div>
+      `;
+
+      if (state.members.length === 0) {
+        container.innerHTML = headerHtml + `
+          <div class="bg-white rounded-3xl p-8 text-center border border-slate-100 shadow-sm text-xs text-slate-500">
+            まだメンバーが登録されていません。<br/>右上の「メンバー追加」から登録してください。
+          </div>
+        `;
+        return;
+      }
+
+      const listHtml = state.members.map(m => `
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-xs flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            ${avatarHtml(m, 'w-12 h-12 text-base', true)}
+            <div class="min-w-0">
+              <p class="font-bold text-slate-800 truncate">${escapeHtml(m.name)}</p>
+              <p class="text-[11px] text-slate-400">${m.avatarUrl ? '顔写真登録済み' : '顔写真未登録'}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-edit-member="${escapeHtml(m.id)}"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs active:scale-95">
+              編集
+            </button>
+            <button type="button" data-delete-member="${escapeHtml(m.id)}"
+              class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 font-bold text-xs active:scale-95">
+              削除
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = headerHtml + `<div class="space-y-2.5">${listHtml}</div>`;
+    }
+
+    function renderMeetingDetail(meetingId) {
+      const m = state.meetings.find(item => item.id === meetingId);
+      if (!m) return;
+      state.activeMeetingId = meetingId;
+
+      const recipient = getMemberById(m.recipientId);
+      const payers = getPayersForMeeting(m);
+      const unpaid = getUnpaidMembersForMeeting(m);
+      const paidCount = payers.length - unpaid.length;
+      const collectedYen = paidCount * (Number(m.amount) || 0);
+      const targetYen = payers.length * (Number(m.amount) || 0);
+      const caption = `${formatDisplayDate(m.date)} ${m.place}`;
+
+      const headerPhoto = m.photoUrl
+        ? `<div class="relative w-full h-60 bg-slate-900 overflow-hidden">
+             <img src="${escapeHtml(m.photoUrl)}" alt="${escapeHtml(m.place)}"
+               data-lightbox-src="${escapeHtml(m.photoUrl)}" data-lightbox-caption="${escapeHtml(caption)}"
+               class="w-full h-full object-cover cursor-zoom-in" />
+             <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] font-bold pointer-events-none">タップで元画像を表示</span>
+           </div>`
+        : `<div class="w-full h-32 bg-gradient-to-br from-teal-600 to-emerald-500 flex items-end p-5">
+             <p class="text-white/80 text-xs font-bold">写真はまだ登録されていません（右上の「編集」から追加できます）</p>
+           </div>`;
+
+      const memberPaymentRows = state.members.length === 0
+        ? `<p class="text-xs text-slate-400 text-center py-4">メンバーが登録されていません</p>`
+        : state.members.map(member => {
+            const isRecipient = String(member.id) === String(m.recipientId);
+            const isPaid = Boolean(m.payments && m.payments[member.id]);
+            const rightControl = isRecipient
+              ? `<span class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">👑 受取人</span>`
+              : `<button type="button" data-toggle-payment="${escapeHtml(m.id)}" data-member-id="${escapeHtml(member.id)}"
+                   class="px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 min-w-[84px] ${isPaid
+                     ? 'bg-emerald-500 text-white shadow-xs'
+                     : 'bg-rose-50 text-rose-600 border border-rose-300'}">
+                   ${isPaid ? '✓ 支払済' : '未払い'}
+                 </button>`;
+            return `
+              <div class="flex items-center justify-between py-2.5 border-b border-slate-100 last:border-b-0 gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  ${avatarHtml(member, 'w-10 h-10 text-sm', true)}
+                  <span class="font-bold text-sm text-slate-800 truncate">${escapeHtml(member.name)}</span>
+                </div>
+                ${rightControl}
+              </div>
+            `;
+          }).join('');
+
+      document.getElementById('meetingDetailContent').innerHTML = `
+        <!-- 上部バー -->
+        <div class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-3 safe-pt pb-2.5 flex items-center justify-between gap-2">
+          <button type="button" onclick="closeMeetingDetail()"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-slate-700 font-bold text-sm active:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            戻る
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openMeetingForm('${escapeHtml(m.id)}')"
+              class="px-3.5 py-1.5 rounded-xl bg-teal-50 text-teal-700 font-bold text-xs border border-teal-200 active:scale-95">
+              編集
+            </button>
+            <button type="button" onclick="confirmDeleteMeeting('${escapeHtml(m.id)}')"
+              class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs active:scale-95">
+              削除
+            </button>
+          </div>
+        </div>
+
+        ${headerPhoto}
+
+        <div class="p-4 space-y-4">
+          <!-- 基本情報カード -->
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/70 space-y-3.5">
+            <div>
+              <p class="text-xs font-bold text-teal-600">
+                ${escapeHtml(formatDisplayDate(m.date))}${m.time ? ' ' + escapeHtml(m.time) : ''}
+              </p>
+              <h2 class="text-xl font-bold text-slate-800 mt-0.5">${escapeHtml(m.place || '場所未設定')}</h2>
+            </div>
+
+            <button type="button" data-open-map="${escapeHtml(m.id)}"
+              class="w-full py-2.5 px-4 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 font-bold text-xs border border-teal-200 flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Googleマップで見る
+            </button>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                <p class="text-[11px] font-bold text-slate-400">モアイ代（1人）</p>
+                <p class="text-base font-extrabold text-slate-800 mt-0.5">${formatYen(m.amount)}</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-100 flex items-center gap-2.5 min-w-0">
+                ${avatarHtml(recipient, 'w-9 h-9 text-xs', true)}
+                <div class="min-w-0">
+                  <p class="text-[10px] font-bold text-amber-600">👑 受取人</p>
+                  <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(recipient ? recipient.name : '未設定')}</p>
+                </div>
+              </div>
+            </div>
+
+            ${m.memo ? `
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                <p class="text-[11px] font-bold text-slate-400 mb-1">メモ</p>
+                <p class="text-sm text-slate-700 whitespace-pre-wrap leading-relaxed select-text">${escapeHtml(m.memo)}</p>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- 支払い管理カード -->
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/70 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-800">支払い状況</h3>
+                <p class="text-[11px] text-slate-400">ボタンをタップで支払済 / 未払いを即切替</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs font-bold ${unpaid.length > 0 ? 'text-rose-600' : 'text-emerald-600'}">
+                  ${paidCount} / ${payers.length}人 支払済
+                </p>
+                <p class="text-[11px] font-bold text-slate-500">
+                  ${formatYen(collectedYen)} / ${formatYen(targetYen)}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              ${memberPaymentRows}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('meetingDetailOverlay').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeMeetingDetail() {
+      state.activeMeetingId = null;
+      document.getElementById('meetingDetailOverlay').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // =========================================================================
+    // タブ切替
+    // =========================================================================
+    function switchTab(tab, scrollTop = true) {
+      state.currentTab = tab;
+      document.getElementById('tabMeetings').classList.toggle('hidden', tab !== 'meetings');
+      document.getElementById('tabMembers').classList.toggle('hidden', tab !== 'members');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tab;
+        btn.classList.toggle('text-teal-600', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-slate-400', !active);
+        btn.classList.toggle('font-medium', !active);
+      });
+      if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 未払い一覧モーダル
+    // =========================================================================
+    function openUnpaidModal() {
+      const body = document.getElementById('unpaidModalBody');
+      const unpaidMeetings = state.meetings
+        .map(m => ({ meeting: m, unpaid: getUnpaidMembersForMeeting(m) }))
+        .filter(item => item.unpaid.length > 0);
+
+      if (unpaidMeetings.length === 0) {
+        body.innerHTML = `
+          <div class="py-10 text-center space-y-2">
+            <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="font-bold text-slate-700 text-sm">現在、未払いはありません！</p>
+            <p class="text-xs text-slate-400">全員きちんと支払われています。</p>
+          </div>
+        `;
+      } else {
+        body.innerHTML = unpaidMeetings.map(({ meeting, unpaid }) => `
+          <button type="button" data-jump-meeting="${escapeHtml(meeting.id)}"
+            class="w-full text-left p-3.5 rounded-2xl bg-rose-50/60 hover:bg-rose-50 border border-rose-200/80 transition active:scale-[0.99] space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-500">${escapeHtml(formatDisplayDate(meeting.date))}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500 text-white">未払い ${unpaid.length}名</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800 truncate">${escapeHtml(meeting.place || '場所未設定')}</p>
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <p class="text-rose-700 truncate">未払い：${escapeHtml(unpaid.map(u => u.name).join('、'))}</p>
+              <span class="text-teal-600 font-bold shrink-0">詳細 ›</span>
+            </div>
+          </button>
+        `).join('');
+      }
+
+      document.getElementById('unpaidModal').classList.remove('hidden');
+    }
+
+    function closeUnpaidModal() {
+      document.getElementById('unpaidModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 地図モーダル
+    // =========================================================================
+    function openMapModal(meetingId) {
+      const m = state.meetings.find(item => item.id === meetingId);
+      if (!m) return;
+      const query = encodeURIComponent(m.place || '沖縄県');
+      const fallbackUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
+      const externalUrl = (m.mapUrl && m.mapUrl.trim()) ? m.mapUrl.trim() : fallbackUrl;
+
+      state.currentMapUrl = externalUrl;
+      document.getElementById('mapModalTitle').textContent = m.place || '場所未設定';
+      document.getElementById('mapIframe').src = `https://maps.google.com/maps?q=${query}&output=embed&hl=ja`;
+      document.getElementById('mapExternalLink').href = externalUrl;
+      document.getElementById('mapModal').classList.remove('hidden');
+    }
+
+    function closeMapModal() {
+      document.getElementById('mapModal').classList.add('hidden');
+      document.getElementById('mapIframe').src = '';
+    }
+
+    async function copyMapUrl() {
+      if (!state.currentMapUrl) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(state.currentMapUrl);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = state.currentMapUrl;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast('GoogleマップのURLをコピーしました');
+      } catch (e) {
+        showToast('コピーに失敗しました');
+      }
+    }
+
+    // =========================================================================
+    // 画像拡大ライトボックス
+    // =========================================================================
+    function openLightbox(src, caption = '') {
+      if (!src) return;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('lightboxModal').classList.add('hidden');
+      document.getElementById('lightboxImg').src = '';
+    }
+
+    // =========================================================================
+    // 支払いトグル（即保存）
+    // =========================================================================
+    async function togglePayment(meetingId, memberId) {
+      const m = state.meetings.find(item => item.id === meetingId);
+      if (!m) return;
+
+      const prev = Boolean(m.payments[memberId]);
+      m.payments[memberId] = !prev;
+      renderAll();
+
+      try {
+        await postGas('saveMeeting', {
+          ...m,
+          sendLineNotification: false
+        });
+        const member = getMemberById(memberId);
+        showToast(`${member ? member.name : ''}さんを「${!prev ? '支払済' : '未払い'}」に更新`);
+      } catch (err) {
+        m.payments[memberId] = prev;
+        renderAll();
+        showToast('更新に失敗しました：' + err.message);
+      }
+    }
+
+    // =========================================================================
+    // モアイ新規登録・編集フォーム
+    // =========================================================================
+    function updateLinePreview() {
+      const date = document.getElementById('fDate').value || '未設定';
+      const time = document.getElementById('fTime').value || '';
+      const place = document.getElementById('fPlace').value || '（お店の名前）';
+      const amount = Number(document.getElementById('fAmount').value) || 0;
+      const recipientId = document.getElementById('fRecipient').value;
+      const recipient = getMemberById(recipientId);
+      const memo = document.getElementById('fMemo').value.trim();
+      const sendLine = document.getElementById('fSendLine').checked;
+
+      const box = document.getElementById('linePreviewBox');
+      box.classList.toggle('hidden', !sendLine);
+      box.textContent =
+        `【モアイ帳 更新通知】\n` +
+        `📅 日時：${date} ${time}\n` +
+        `📍 場所：${place}\n` +
+        `💰 モアイ代：¥${amount.toLocaleString('ja-JP')}\n` +
+        `👑 受取人：${recipient ? recipient.name : '未設定'}` +
+        (memo ? `\n📝 メモ：${memo}` : '');
+    }
+
+    function openMeetingForm(meetingId = null) {
+      const isEdit = Boolean(meetingId);
+      const m = isEdit ? state.meetings.find(item => item.id === meetingId) : null;
+
+      document.getElementById('meetingFormTitle').textContent = isEdit ? 'モアイ情報を編集' : 'モアイを新規登録';
+      document.getElementById('fMeetingId').value = m ? m.id : '';
+
+      // 受取人セレクトボックス更新
+      const sel = document.getElementById('fRecipient');
+      sel.innerHTML = `<option value="">未設定</option>` +
+        state.members.map(mb => `<option value="${escapeHtml(mb.id)}">${escapeHtml(mb.name)}</option>`).join('');
+
+      if (m) {
+        document.getElementById('fDate').value = m.date || getTodayJST();
+        document.getElementById('fTime').value = m.time || '19:00';
+        document.getElementById('fPlace').value = m.place || '';
+        document.getElementById('fMapUrl').value = m.mapUrl || '';
+        document.getElementById('fAmount').value = m.amount || 0;
+        sel.value = m.recipientId || '';
+        document.getElementById('fMemo').value = m.memo || '';
+        document.getElementById('fSendLine').checked = false;
+        state.meetingPhotoExistingUrl = m.photoUrl || '';
+        state.meetingPhotoBase64 = null;
+      } else {
+        const defaultAmount = state.meetings.length > 0 ? state.meetings[0].amount : 10000;
+        document.getElementById('fDate').value = getTodayJST();
+        document.getElementById('fTime').value = '19:00';
+        document.getElementById('fPlace').value = '';
+        document.getElementById('fMapUrl').value = '';
+        document.getElementById('fAmount').value = defaultAmount;
+        sel.value = '';
+        document.getElementById('fMemo').value = '';
+        document.getElementById('fSendLine').checked = true;
+        state.meetingPhotoExistingUrl = '';
+        state.meetingPhotoBase64 = null;
+      }
+
+      document.getElementById('fPhotoInput').value = '';
+      syncMeetingPhotoPreview();
+      updateLinePreview();
+      document.getElementById('meetingFormModal').classList.remove('hidden');
+    }
+
+    function closeMeetingForm() {
+      document.getElementById('meetingFormModal').classList.add('hidden');
+    }
+
+    function syncMeetingPhotoPreview() {
+      const wrap = document.getElementById('fPhotoPreviewWrap');
+      const img = document.getElementById('fPhotoPreview');
+      const label = document.getElementById('fPhotoBtnLabel');
+      const src = state.meetingPhotoBase64 || state.meetingPhotoExistingUrl;
+
+      if (src) {
+        img.src = src;
+        wrap.classList.remove('hidden');
+        label.textContent = '別の写真に変更する';
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+        label.textContent = '写真を選択 / カメラで撮影';
+      }
+    }
+
+    async function handleMeetingSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('fMeetingId').value || null;
+      const existing = id ? state.meetings.find(item => item.id === id) : null;
+      const sendLine = document.getElementById('fSendLine').checked;
+
+      const payload = {
+        id: id || undefined,
+        date: document.getElementById('fDate').value,
+        time: document.getElementById('fTime').value,
+        place: document.getElementById('fPlace').value.trim(),
+        mapUrl: document.getElementById('fMapUrl').value.trim(),
+        amount: Number(document.getElementById('fAmount').value) || 0,
+        recipientId: document.getElementById('fRecipient').value,
+        memo: document.getElementById('fMemo').value.trim(),
+        photoUrl: state.meetingPhotoExistingUrl,
+        photoBase64: state.meetingPhotoBase64 || undefined,
+        payments: existing ? existing.payments : {},
+        sendLineNotification: sendLine
+      };
+
+      showSaving(state.meetingPhotoBase64
+        ? 'Googleドライブへ写真を保存しています...'
+        : (sendLine ? '保存＆LINE通知を送信中...' : '保存しています...'));
+
+      try {
+        const saved = await postGas('saveMeeting', payload);
+        const normalized = {
+          id: String(saved.id),
+          date: normalizeDate(saved.date),
+          time: normalizeTime(saved.time),
+          place: String(saved.place || ''),
+          mapUrl: String(saved.mapUrl || ''),
+          amount: Number(saved.amount) || 0,
+          recipientId: String(saved.recipientId || ''),
+          memo: String(saved.memo || ''),
+          photoUrl: String(saved.photoUrl || ''),
+          payments: (saved.payments && typeof saved.payments === 'object') ? saved.payments : {}
+        };
+
+        const idx = state.meetings.findIndex(item => item.id === normalized.id);
+        if (idx >= 0) state.meetings[idx] = normalized;
+        else state.meetings.push(normalized);
+
+        sortMeetings();
+        closeMeetingForm();
+        renderAll();
+        showToast(sendLine ? '保存してLINEグループに通知しました！' : 'モアイ情報を保存しました');
+      } catch (err) {
+        alert('保存に失敗しました：' + err.message);
+      } finally {
+        hideSaving();
+      }
+    }
+
+    async function confirmDeleteMeeting(meetingId) {
+      const m = state.meetings.find(item => item.id === meetingId);
+      if (!m) return;
+      if (!confirm(`「${m.place}（${formatDisplayDate(m.date)}）」の記録を削除しますか？`)) return;
+
+      showSaving('削除しています...');
+      try {
+        await postGas('deleteMeeting', { id: meetingId });
+        state.meetings = state.meetings.filter(item => item.id !== meetingId);
+        closeMeetingDetail();
+        renderAll();
+        showToast('モアイの記録を削除しました');
+      } catch (err) {
+        alert('削除に失敗しました：' + err.message);
+      } finally {
+        hideSaving();
+      }
+    }
+
+    // =========================================================================
+    // メンバー登録・編集フォーム
+    // =========================================================================
+    function openMemberForm(memberId = null) {
+      const m = memberId ? getMemberById(memberId) : null;
+      document.getElementById('memberFormTitle').textContent = m ? 'メンバーを編集' : 'メンバーを追加';
+      document.getElementById('mMemberId').value = m ? m.id : '';
+      document.getElementById('mName').value = m ? m.name : '';
+      state.memberAvatarExistingUrl = m ? (m.avatarUrl || '') : '';
+      state.memberAvatarBase64 = null;
+      document.getElementById('mAvatarInput').value = '';
+      syncMemberAvatarPreview();
+      document.getElementById('memberFormModal').classList.remove('hidden');
+    }
+
+    function closeMemberForm() {
+      document.getElementById('memberFormModal').classList.add('hidden');
+    }
+
+    function syncMemberAvatarPreview() {
+      const img = document.getElementById('mAvatarPreview');
+      const fallback = document.getElementById('mAvatarFallback');
+      const clearBtn = document.getElementById('mAvatarClearBtn');
+      const src = state.memberAvatarBase64 || state.memberAvatarExistingUrl;
+
+      if (src) {
+        img.src = src;
+        img.classList.remove('hidden');
+        fallback.classList.add('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        fallback.classList.remove('hidden');
+        const nameVal = document.getElementById('mName').value.trim();
+        fallback.textContent = nameVal ? nameVal.slice(0, 1) : '顔';
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    async function handleMemberSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('mMemberId').value || undefined;
+      const name = document.getElementById('mName').value.trim();
+      if (!name) return;
+
+      showSaving(state.memberAvatarBase64 ? '顔写真を保存しています...' : 'メンバーを保存しています...');
+      try {
+        const saved = await postGas('saveMember', {
+          id,
+          name,
+          avatarUrl: state.memberAvatarExistingUrl,
+          avatarBase64: state.memberAvatarBase64 || undefined
+        });
+        const normalized = {
+          id: String(saved.id),
+          name: String(saved.name || ''),
+          avatarUrl: String(saved.avatarUrl || '')
+        };
+        const idx = state.members.findIndex(item => item.id === normalized.id);
+        if (idx >= 0) state.members[idx] = normalized;
+        else state.members.push(normalized);
+
+        closeMemberForm();
+        renderAll();
+        showToast(`「${normalized.name}」さんを保存しました`);
+      } catch (err) {
+        alert('保存に失敗しました：' + err.message);
+      } finally {
+        hideSaving();
+      }
+    }
+
+    async function confirmDeleteMember(memberId) {
+      const m = getMemberById(memberId);
+      if (!m) return;
+      if (!confirm(`メンバー「${m.name}」さんを削除しますか？`)) return;
+
+      showSaving('削除しています...');
+      try {
+        await postGas('deleteMember', { id: memberId });
+        state.members = state.members.filter(item => item.id !== memberId);
+        renderAll();
+        showToast(`「${m.name}」さんを削除しました`);
+      } catch (err) {
+        alert('削除に失敗しました：' + err.message);
+      } finally {
+        hideSaving();
+      }
+    }
+
+    // =========================================================================
+    // イベントリスナー登録
+    // =========================================================================
+    document.getElementById('refreshBtn').addEventListener('click', () => loadData(true));
+    document.getElementById('unpaidSummaryBtn').addEventListener('click', openUnpaidModal);
+    document.getElementById('openNewMeetingBtn').addEventListener('click', () => openMeetingForm());
+    document.getElementById('mapCopyBtn').addEventListener('click', copyMapUrl);
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+    });
+
+    document.getElementById('meetingForm').addEventListener('submit', handleMeetingSubmit);
+    document.getElementById('memberForm').addEventListener('submit', handleMemberSubmit);
+
+    // LINE通知プレビューのリアルタイム反映
+    ['fDate', 'fTime', 'fPlace', 'fAmount', 'fRecipient', 'fMemo', 'fSendLine'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateLinePreview);
+      document.getElementById(id).addEventListener('change', updateLinePreview);
+    });
+
+    document.getElementById('mName').addEventListener('input', syncMemberAvatarPreview);
+
+    // モアイ写真選択
+    document.getElementById('fPhotoInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      showSaving('写真を最適化しています...');
+      try {
+        state.meetingPhotoBase64 = await compressImage(file, 1200, 0.82);
+        syncMeetingPhotoPreview();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        hideSaving();
+      }
+    });
+
+    document.getElementById('fPhotoClearBtn').addEventListener('click', () => {
+      state.meetingPhotoBase64 = null;
+      state.meetingPhotoExistingUrl = '';
+      document.getElementById('fPhotoInput').value = '';
+      syncMeetingPhotoPreview();
+    });
+
+    // メンバー顔写真選択
+    document.getElementById('mAvatarInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      showSaving('写真を最適化しています...');
+      try {
+        state.memberAvatarBase64 = await compressImage(file, 500, 0.85);
+        syncMemberAvatarPreview();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        hideSaving();
+      }
+    });
+
+    document.getElementById('mAvatarClearBtn').addEventListener('click', () => {
+      state.memberAvatarBase64 = null;
+      state.memberAvatarExistingUrl = '';
+      document.getElementById('mAvatarInput').value = '';
+      syncMemberAvatarPreview();
+    });
+
+    // グローバル委譲クリックハンドラ（安全・高速）
+    document.addEventListener('click', (e) => {
+      // 1. ライトボックス拡大表示（最優先）
+      const lb = e.target.closest('[data-lightbox-src]');
+      if (lb) {
+        e.stopPropagation();
+        openLightbox(lb.dataset.lightboxSrc, lb.dataset.lightboxCaption || '');
+        return;
+      }
+
+      // 2. 地図ボタン
+      const mapBtn = e.target.closest('[data-open-map]');
+      if (mapBtn) {
+        e.stopPropagation();
+        openMapModal(mapBtn.dataset.openMap);
+        return;
+      }
+
+      // 3. 支払いトグル
+      const payBtn = e.target.closest('[data-toggle-payment]');
+      if (payBtn) {
+        e.stopPropagation();
+        togglePayment(payBtn.dataset.togglePayment, payBtn.dataset.memberId);
+        return;
+      }
+
+      // 4. 未払いモーダルから詳細へジャンプ
+      const jumpBtn = e.target.closest('[data-jump-meeting]');
+      if (jumpBtn) {
+        const id = jumpBtn.dataset.jumpMeeting;
+        closeUnpaidModal();
+        renderMeetingDetail(id);
+        return;
+      }
+
+      // 5. モアイカードタップで詳細を開く
+      const openMt = e.target.closest('[data-open-meeting]');
+      if (openMt) {
+        renderMeetingDetail(openMt.dataset.openMeeting);
+        return;
+      }
+
+      // 6. メンバー編集・削除
+      const editMb = e.target.closest('[data-edit-member]');
+      if (editMb) {
+        openMemberForm(editMb.dataset.editMember);
+        return;
+      }
+      const delMb = e.target.closest('[data-delete-member]');
+      if (delMb) {
+        confirmDeleteMember(delMb.dataset.deleteMember);
+        return;
+      }
+    });
+
+    // 初期読み込み実行
+    loadData(false);
+  </script>
+</body>
+</html>
