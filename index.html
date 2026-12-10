@@ -199,6 +199,7 @@
             </select>
           </div>
         </div>
+        <p class="text-[11px] text-slate-400 -mt-2">※受取人が「未設定（やりとりなし）」の回は未払いカウントから除外されます</p>
 
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">メモ</label>
@@ -285,6 +286,16 @@
           <label class="block text-xs font-bold text-slate-600 mb-1">メンバー名 <span class="text-rose-500">*</span></label>
           <input type="text" id="mName" required placeholder="例：としゆき"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-500 focus:outline-none" />
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <label class="flex items-start justify-between gap-3 cursor-pointer">
+            <div>
+              <p class="text-xs font-bold text-slate-800">支払い対象外にする</p>
+              <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">ONにすると、モアイ代の集金や未払いカウントから常に除外されます（飲み会のみの参加など）</p>
+            </div>
+            <input type="checkbox" id="mPaymentExempt" class="w-5 h-5 mt-0.5 accent-teal-600 rounded shrink-0" />
+          </label>
         </div>
 
         <div class="pt-1 flex gap-2.5">
@@ -469,15 +480,28 @@
       return state.members.find(m => String(m.id) === String(id)) || null;
     }
 
-    function getUnpaidMembersForMeeting(meeting) {
-      const payments = meeting.payments || {};
-      return state.members.filter(m =>
-        String(m.id) !== String(meeting.recipientId) && !payments[m.id]
-      );
+    function isNoExchangeMeeting(meeting) {
+      return !meeting || !String(meeting.recipientId || '').trim();
+    }
+
+    function isMemberExemptForMeeting(meeting, member) {
+      if (!member) return true;
+      if (member.paymentExempt) return true;
+      const payments = (meeting && meeting.payments) || {};
+      return payments[member.id] === 'exempt';
     }
 
     function getPayersForMeeting(meeting) {
-      return state.members.filter(m => String(m.id) !== String(meeting.recipientId));
+      if (isNoExchangeMeeting(meeting)) return [];
+      return state.members.filter(m =>
+        String(m.id) !== String(meeting.recipientId) && !isMemberExemptForMeeting(meeting, m)
+      );
+    }
+
+    function getUnpaidMembersForMeeting(meeting) {
+      if (isNoExchangeMeeting(meeting)) return [];
+      const payments = meeting.payments || {};
+      return getPayersForMeeting(meeting).filter(m => payments[m.id] !== true);
     }
 
     let toastTimer = null;
@@ -553,7 +577,8 @@
         state.members = (json.members || []).map(m => ({
           id: String(m.id),
           name: String(m.name || ''),
-          avatarUrl: String(m.avatarUrl || '')
+          avatarUrl: String(m.avatarUrl || ''),
+          paymentExempt: m.paymentExempt === true || String(m.paymentExempt || '').toUpperCase() === 'TRUE'
         }));
 
         state.meetings = (json.meetings || []).map(mt => ({
@@ -708,6 +733,7 @@
       }
 
       container.innerHTML = state.meetings.map(m => {
+        const noExchange = isNoExchangeMeeting(m);
         const recipient = getMemberById(m.recipientId);
         const payers = getPayersForMeeting(m);
         const unpaid = getUnpaidMembersForMeeting(m);
@@ -715,9 +741,11 @@
         const progress = payers.length > 0 ? Math.round((paidCount / payers.length) * 100) : 100;
         const caption = `${formatDisplayDate(m.date)} ${m.place}`;
 
-        const statusBadge = unpaid.length > 0
-          ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500 text-white shadow-sm">未払い ${unpaid.length}名</span>`
-          : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-white shadow-sm">全員支払済</span>`;
+        const statusBadge = noExchange
+          ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-500 text-white shadow-sm">やりとりなし</span>`
+          : (unpaid.length > 0
+            ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500 text-white shadow-sm">未払い ${unpaid.length}名</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-white shadow-sm">全員支払済</span>`);
 
         const thumbHtml = m.photoUrl
           ? `<div class="relative h-44 bg-slate-200 overflow-hidden">
@@ -739,6 +767,38 @@
                ${statusBadge}
              </div>`;
 
+        const amountLine = noExchange
+          ? `<p class="text-xs text-slate-400 mt-0.5">モアイ代のやりとりなし</p>`
+          : `<p class="text-xs text-slate-500 mt-0.5">モアイ代：<span class="font-bold text-slate-700">${formatYen(m.amount)}</span></p>`;
+
+        const footerLeft = noExchange
+          ? `<div class="flex items-center gap-2 min-w-0">
+               <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center font-bold text-xs shrink-0">―</div>
+               <div class="min-w-0">
+                 <p class="text-[10px] font-bold text-slate-400 leading-none">受取人</p>
+                 <p class="text-xs font-bold text-slate-500 truncate mt-0.5">なし（集金なし）</p>
+               </div>
+             </div>`
+          : `<div class="flex items-center gap-2 min-w-0">
+               ${avatarHtml(recipient, 'w-8 h-8 text-xs', true)}
+               <div class="min-w-0">
+                 <p class="text-[10px] font-bold text-amber-600 leading-none">👑 受取人</p>
+                 <p class="text-xs font-bold text-slate-800 truncate mt-0.5">${escapeHtml(recipient ? recipient.name : '未設定')}</p>
+               </div>
+             </div>`;
+
+        const footerRight = noExchange
+          ? `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 text-[11px] font-bold shrink-0">未払い対象外</span>`
+          : `<div class="w-28 shrink-0">
+               <div class="flex justify-between text-[10px] font-bold mb-1">
+                 <span class="text-slate-500">支払状況</span>
+                 <span class="${unpaid.length > 0 ? 'text-rose-600' : 'text-emerald-600'}">${paidCount}/${payers.length}人</span>
+               </div>
+               <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                 <div class="h-full rounded-full ${unpaid.length > 0 ? 'bg-amber-400' : 'bg-emerald-500'}" style="width:${progress}%"></div>
+               </div>
+             </div>`;
+
         return `
           <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/70 transition active:scale-[0.99]">
             ${thumbHtml}
@@ -746,7 +806,7 @@
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                   <h3 class="text-base font-bold text-slate-800 leading-snug truncate">${escapeHtml(m.place || '場所未設定')}</h3>
-                  <p class="text-xs text-slate-500 mt-0.5">モアイ代：<span class="font-bold text-slate-700">${formatYen(m.amount)}</span></p>
+                  ${amountLine}
                 </div>
                 <button type="button" data-open-map="${escapeHtml(m.id)}"
                   class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-teal-50 text-teal-700 font-bold text-xs border border-teal-200/70 active:scale-95 transition">
@@ -759,23 +819,8 @@
               </div>
 
               <div class="flex items-center justify-between pt-2 border-t border-slate-100 gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  ${avatarHtml(recipient, 'w-8 h-8 text-xs', true)}
-                  <div class="min-w-0">
-                    <p class="text-[10px] font-bold text-amber-600 leading-none">👑 受取人</p>
-                    <p class="text-xs font-bold text-slate-800 truncate mt-0.5">${escapeHtml(recipient ? recipient.name : '未設定')}</p>
-                  </div>
-                </div>
-
-                <div class="w-28 shrink-0">
-                  <div class="flex justify-between text-[10px] font-bold mb-1">
-                    <span class="text-slate-500">支払状況</span>
-                    <span class="${unpaid.length > 0 ? 'text-rose-600' : 'text-emerald-600'}">${paidCount}/${payers.length}人</span>
-                  </div>
-                  <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                    <div class="h-full rounded-full ${unpaid.length > 0 ? 'bg-amber-400' : 'bg-emerald-500'}" style="width:${progress}%"></div>
-                  </div>
-                </div>
+                ${footerLeft}
+                ${footerRight}
               </div>
             </div>
           </article>
@@ -785,11 +830,17 @@
 
     function renderMembersTab() {
       const container = document.getElementById('tabMembers');
+      const exemptCount = state.members.filter(m => m.paymentExempt).length;
+      const activeCount = state.members.length - exemptCount;
+      const subText = exemptCount > 0
+        ? `全${state.members.length}名（支払い対象 ${activeCount}名 ・ 対象外 ${exemptCount}名）`
+        : `現在 ${state.members.length}名登録されています（写真タップで拡大）`;
+
       const headerHtml = `
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-base font-bold text-slate-800">モアイメンバー</h2>
-            <p class="text-xs text-slate-500">現在 ${state.members.length}名登録されています（写真タップで拡大）</p>
+            <p class="text-xs text-slate-500">${subText}</p>
           </div>
           <button type="button" onclick="openMemberForm()"
             class="px-3.5 py-2 rounded-xl bg-teal-600 text-white font-bold text-xs shadow-sm active:scale-95 transition flex items-center gap-1">
@@ -809,11 +860,14 @@
       }
 
       const listHtml = state.members.map(m => `
-        <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-xs flex items-center justify-between gap-3">
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-xs flex items-center justify-between gap-3 ${m.paymentExempt ? 'bg-slate-50/70' : ''}">
           <div class="flex items-center gap-3 min-w-0">
             ${avatarHtml(m, 'w-12 h-12 text-base', true)}
             <div class="min-w-0">
-              <p class="font-bold text-slate-800 truncate">${escapeHtml(m.name)}</p>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <p class="font-bold text-slate-800 truncate">${escapeHtml(m.name)}</p>
+                ${m.paymentExempt ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600 shrink-0">支払い対象外</span>' : ''}
+              </div>
               <p class="text-[11px] text-slate-400">${m.avatarUrl ? '顔写真登録済み' : '顔写真未登録'}</p>
             </div>
           </div>
@@ -838,6 +892,7 @@
       if (!m) return;
       state.activeMeetingId = meetingId;
 
+      const noExchange = isNoExchangeMeeting(m);
       const recipient = getMemberById(m.recipientId);
       const payers = getPayersForMeeting(m);
       const unpaid = getUnpaidMembersForMeeting(m);
@@ -861,25 +916,104 @@
         ? `<p class="text-xs text-slate-400 text-center py-4">メンバーが登録されていません</p>`
         : state.members.map(member => {
             const isRecipient = String(member.id) === String(m.recipientId);
-            const isPaid = Boolean(m.payments && m.payments[member.id]);
-            const rightControl = isRecipient
-              ? `<span class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">👑 受取人</span>`
-              : `<button type="button" data-toggle-payment="${escapeHtml(m.id)}" data-member-id="${escapeHtml(member.id)}"
-                   class="px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 min-w-[84px] ${isPaid
-                     ? 'bg-emerald-500 text-white shadow-xs'
-                     : 'bg-rose-50 text-rose-600 border border-rose-300'}">
-                   ${isPaid ? '✓ 支払済' : '未払い'}
-                 </button>`;
+            const isGlobalExempt = Boolean(member.paymentExempt);
+            const isMeetingExempt = Boolean(m.payments && m.payments[member.id] === 'exempt');
+            const isPaid = Boolean(m.payments && m.payments[member.id] === true);
+
+            let rightControl = '';
+            let rowOpacity = '';
+            if (isRecipient) {
+              rightControl = `<span class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200 shrink-0">👑 受取人</span>`;
+            } else if (isGlobalExempt) {
+              rowOpacity = 'opacity-60';
+              rightControl = `<span class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500 border border-slate-200 shrink-0">対象外</span>`;
+            } else if (isMeetingExempt) {
+              rowOpacity = 'opacity-75';
+              rightControl = `
+                <button type="button" data-toggle-exempt="${escapeHtml(m.id)}" data-member-id="${escapeHtml(member.id)}"
+                  class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-300 transition active:scale-95 shrink-0">
+                  この回対象外 ↺
+                </button>`;
+            } else {
+              rightControl = `
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-toggle-exempt="${escapeHtml(m.id)}" data-member-id="${escapeHtml(member.id)}"
+                    class="px-2 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition active:scale-95">
+                    対象外
+                  </button>
+                  <button type="button" data-toggle-payment="${escapeHtml(m.id)}" data-member-id="${escapeHtml(member.id)}"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 min-w-[84px] ${isPaid
+                      ? 'bg-emerald-500 text-white shadow-xs'
+                      : 'bg-rose-50 text-rose-600 border border-rose-300'}">
+                    ${isPaid ? '✓ 支払済' : '未払い'}
+                  </button>
+                </div>`;
+            }
+
             return `
-              <div class="flex items-center justify-between py-2.5 border-b border-slate-100 last:border-b-0 gap-3">
+              <div class="flex items-center justify-between py-2.5 border-b border-slate-100 last:border-b-0 gap-2 ${rowOpacity}">
                 <div class="flex items-center gap-3 min-w-0">
                   ${avatarHtml(member, 'w-10 h-10 text-sm', true)}
-                  <span class="font-bold text-sm text-slate-800 truncate">${escapeHtml(member.name)}</span>
+                  <div class="min-w-0">
+                    <span class="font-bold text-sm text-slate-800 truncate block">${escapeHtml(member.name)}</span>
+                    ${isGlobalExempt && !isRecipient ? '<span class="text-[10px] text-slate-400 block">メンバー設定で対象外</span>' : ''}
+                  </div>
                 </div>
                 ${rightControl}
               </div>
             `;
           }).join('');
+
+      const paymentSectionHtml = noExchange
+        ? `
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/70 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-slate-800">支払い状況</h3>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">やりとりなし</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+              この回は受取人が未設定のため、モアイ代のやりとりなし（未払いカウント対象外）として扱われています。集金を行う回に変更する場合は、右上の「編集」から受取人を設定してください。
+            </p>
+          </div>
+        `
+        : `
+          <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/70 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-800">支払い状況</h3>
+                <p class="text-[11px] text-slate-400">タップで支払済/未払いを切替・回ごとの対象外設定も可能</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-xs font-bold ${unpaid.length > 0 ? 'text-rose-600' : 'text-emerald-600'}">
+                  ${paidCount} / ${payers.length}人 支払済
+                </p>
+                <p class="text-[11px] font-bold text-slate-500">
+                  ${formatYen(collectedYen)} / ${formatYen(targetYen)}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              ${memberPaymentRows}
+            </div>
+          </div>
+        `;
+
+      const recipientCardHtml = noExchange
+        ? `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-2.5 min-w-0">
+             <div class="w-9 h-9 rounded-full bg-slate-200/80 text-slate-400 flex items-center justify-center font-bold text-xs shrink-0">―</div>
+             <div class="min-w-0">
+               <p class="text-[10px] font-bold text-slate-400">受取人</p>
+               <p class="text-sm font-bold text-slate-500 truncate">なし</p>
+             </div>
+           </div>`
+        : `<div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-100 flex items-center gap-2.5 min-w-0">
+             ${avatarHtml(recipient, 'w-9 h-9 text-xs', true)}
+             <div class="min-w-0">
+               <p class="text-[10px] font-bold text-amber-600">👑 受取人</p>
+               <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(recipient ? recipient.name : '未設定')}</p>
+             </div>
+           </div>`;
 
       document.getElementById('meetingDetailContent').innerHTML = `
         <!-- 上部バー -->
@@ -925,15 +1059,9 @@
             <div class="grid grid-cols-2 gap-3 pt-1">
               <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
                 <p class="text-[11px] font-bold text-slate-400">モアイ代（1人）</p>
-                <p class="text-base font-extrabold text-slate-800 mt-0.5">${formatYen(m.amount)}</p>
+                <p class="text-base font-extrabold text-slate-800 mt-0.5">${noExchange && !m.amount ? 'なし' : formatYen(m.amount)}</p>
               </div>
-              <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-100 flex items-center gap-2.5 min-w-0">
-                ${avatarHtml(recipient, 'w-9 h-9 text-xs', true)}
-                <div class="min-w-0">
-                  <p class="text-[10px] font-bold text-amber-600">👑 受取人</p>
-                  <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(recipient ? recipient.name : '未設定')}</p>
-                </div>
-              </div>
+              ${recipientCardHtml}
             </div>
 
             ${m.memo ? `
@@ -945,26 +1073,7 @@
           </div>
 
           <!-- 支払い管理カード -->
-          <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/70 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="text-base font-bold text-slate-800">支払い状況</h3>
-                <p class="text-[11px] text-slate-400">ボタンをタップで支払済 / 未払いを即切替</p>
-              </div>
-              <div class="text-right">
-                <p class="text-xs font-bold ${unpaid.length > 0 ? 'text-rose-600' : 'text-emerald-600'}">
-                  ${paidCount} / ${payers.length}人 支払済
-                </p>
-                <p class="text-[11px] font-bold text-slate-500">
-                  ${formatYen(collectedYen)} / ${formatYen(targetYen)}
-                </p>
-              </div>
-            </div>
-
-            <div class="pt-1">
-              ${memberPaymentRows}
-            </div>
-          </div>
+          ${paymentSectionHtml}
         </div>
       `;
 
@@ -1103,8 +1212,9 @@
       const m = state.meetings.find(item => item.id === meetingId);
       if (!m) return;
 
-      const prev = Boolean(m.payments[memberId]);
-      m.payments[memberId] = !prev;
+      const prev = m.payments[memberId];
+      const next = prev !== true;
+      m.payments[memberId] = next;
       renderAll();
 
       try {
@@ -1113,9 +1223,35 @@
           sendLineNotification: false
         });
         const member = getMemberById(memberId);
-        showToast(`${member ? member.name : ''}さんを「${!prev ? '支払済' : '未払い'}」に更新`);
+        showToast(`${member ? member.name : ''}さんを「${next ? '支払済' : '未払い'}」に更新`);
       } catch (err) {
         m.payments[memberId] = prev;
+        renderAll();
+        showToast('更新に失敗しました：' + err.message);
+      }
+    }
+
+    async function toggleMeetingExempt(meetingId, memberId) {
+      const m = state.meetings.find(item => item.id === meetingId);
+      if (!m) return;
+
+      const prev = m.payments[memberId];
+      const nextExempt = prev !== 'exempt';
+      m.payments[memberId] = nextExempt ? 'exempt' : false;
+      renderAll();
+
+      try {
+        await postGas('saveMeeting', {
+          ...m,
+          sendLineNotification: false
+        });
+        const member = getMemberById(memberId);
+        showToast(nextExempt
+          ? `${member ? member.name : ''}さんをこの回の「対象外」にしました`
+          : `${member ? member.name : ''}さんを支払い対象に戻しました`);
+      } catch (err) {
+        if (prev === undefined) delete m.payments[memberId];
+        else m.payments[memberId] = prev;
         renderAll();
         showToast('更新に失敗しました：' + err.message);
       }
@@ -1141,7 +1277,7 @@
         `📅 日時：${date} ${time}\n` +
         `📍 場所：${place}\n` +
         `💰 モアイ代：¥${amount.toLocaleString('ja-JP')}\n` +
-        `👑 受取人：${recipient ? recipient.name : '未設定'}` +
+        `👑 受取人：${recipient ? recipient.name : 'なし（やりとりなし）'}` +
         (memo ? `\n📝 メモ：${memo}` : '');
     }
 
@@ -1154,8 +1290,8 @@
 
       // 受取人セレクトボックス更新
       const sel = document.getElementById('fRecipient');
-      sel.innerHTML = `<option value="">未設定</option>` +
-        state.members.map(mb => `<option value="${escapeHtml(mb.id)}">${escapeHtml(mb.name)}</option>`).join('');
+      sel.innerHTML = `<option value="">未設定（やりとりなし）</option>` +
+        state.members.map(mb => `<option value="${escapeHtml(mb.id)}">${escapeHtml(mb.name)}${mb.paymentExempt ? '（対象外）' : ''}</option>`).join('');
 
       if (m) {
         document.getElementById('fDate').value = m.date || getTodayJST();
@@ -1291,6 +1427,7 @@
       document.getElementById('memberFormTitle').textContent = m ? 'メンバーを編集' : 'メンバーを追加';
       document.getElementById('mMemberId').value = m ? m.id : '';
       document.getElementById('mName').value = m ? m.name : '';
+      document.getElementById('mPaymentExempt').checked = m ? Boolean(m.paymentExempt) : false;
       state.memberAvatarExistingUrl = m ? (m.avatarUrl || '') : '';
       state.memberAvatarBase64 = null;
       document.getElementById('mAvatarInput').value = '';
@@ -1330,17 +1467,22 @@
       if (!name) return;
 
       showSaving(state.memberAvatarBase64 ? '顔写真を保存しています...' : 'メンバーを保存しています...');
+      const paymentExempt = document.getElementById('mPaymentExempt').checked;
       try {
         const saved = await postGas('saveMember', {
           id,
           name,
           avatarUrl: state.memberAvatarExistingUrl,
-          avatarBase64: state.memberAvatarBase64 || undefined
+          avatarBase64: state.memberAvatarBase64 || undefined,
+          paymentExempt
         });
         const normalized = {
           id: String(saved.id),
           name: String(saved.name || ''),
-          avatarUrl: String(saved.avatarUrl || '')
+          avatarUrl: String(saved.avatarUrl || ''),
+          paymentExempt: saved.paymentExempt !== undefined
+            ? (saved.paymentExempt === true || String(saved.paymentExempt).toUpperCase() === 'TRUE')
+            : paymentExempt
         };
         const idx = state.members.findIndex(item => item.id === normalized.id);
         if (idx >= 0) state.members[idx] = normalized;
@@ -1459,11 +1601,17 @@
         return;
       }
 
-      // 3. 支払いトグル
+      // 3. 支払いトグル・対象外トグル
       const payBtn = e.target.closest('[data-toggle-payment]');
       if (payBtn) {
         e.stopPropagation();
         togglePayment(payBtn.dataset.togglePayment, payBtn.dataset.memberId);
+        return;
+      }
+      const exemptBtn = e.target.closest('[data-toggle-exempt]');
+      if (exemptBtn) {
+        e.stopPropagation();
+        toggleMeetingExempt(exemptBtn.dataset.toggleExempt, exemptBtn.dataset.memberId);
         return;
       }
 
