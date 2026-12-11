@@ -869,8 +869,6 @@
         const unpaid = getUnpaidMembersForMeeting(m);
         const paidCount = payers.length - unpaid.length;
         const progress = payers.length > 0 ? Math.round((paidCount / payers.length) * 100) : 100;
-        const caption = `${formatDisplayDate(m.date)} ${m.place}`;
-
         const statusBadge = noExchange
           ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-500 text-white shadow-sm">やりとりなし</span>`
           : (unpaid.length > 0
@@ -880,15 +878,13 @@
         const thumbHtml = m.photoUrl
           ? `<div class="relative h-44 bg-slate-200 overflow-hidden">
                <img src="${escapeHtml(m.photoUrl)}" alt="${escapeHtml(m.place)}" loading="lazy"
-                 data-lightbox-src="${escapeHtml(m.photoUrl)}" data-lightbox-caption="${escapeHtml(caption)}"
-                 class="w-full h-full object-cover cursor-zoom-in" />
+                 class="w-full h-full object-cover" />
                <div class="absolute top-3 left-3 flex items-center gap-1.5 pointer-events-none">
                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/60 text-white backdrop-blur-xs">
                    ${escapeHtml(formatDisplayDate(m.date))}${m.time ? ' ' + escapeHtml(m.time) : ''}
                  </span>
                </div>
                <div class="absolute top-3 right-3 pointer-events-none">${statusBadge}</div>
-               <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/50 text-white text-[10px] pointer-events-none">タップで拡大</span>
              </div>`
           : `<div class="px-4 pt-4 pb-1 flex items-center justify-between gap-2">
                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">
@@ -910,7 +906,7 @@
                </div>
              </div>`
           : `<div class="flex items-center gap-2 min-w-0">
-               ${avatarHtml(recipient, 'w-8 h-8 text-xs', true)}
+               ${avatarHtml(recipient, 'w-8 h-8 text-xs', false)}
                <div class="min-w-0">
                  <p class="text-[10px] font-bold text-amber-600 leading-none">👑 受取人</p>
                  <p class="text-xs font-bold text-slate-800 truncate mt-0.5">${escapeHtml(recipient ? recipient.name : '未設定')}</p>
@@ -930,9 +926,9 @@
              </div>`;
 
         return `
-          <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/70 transition active:scale-[0.99]">
+          <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/70 transition active:scale-[0.99] cursor-pointer" data-open-meeting="${escapeHtml(m.id)}">
             ${thumbHtml}
-            <div class="p-4 space-y-3 cursor-pointer" data-open-meeting="${escapeHtml(m.id)}">
+            <div class="p-4 space-y-3">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                   <h3 class="text-base font-bold text-slate-800 leading-snug truncate">${escapeHtml(m.place || '場所未設定')}</h3>
