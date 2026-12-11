@@ -520,6 +520,7 @@
     const APP_URL = 'https://moai-tsuuchiman.github.io/moai-app/';
     const CYCLE_SIZE = 7;          // 1周あたりの人数（7人）
     const CYCLE_START_OFFSET = 6;  // 最初の受取回（2025/05/17 登川家）を「1周目 7/7人目」として開始
+    const NAV_APP_KEY = 'moai_app_nav_v1';
 
     // アプリ状態
     const state = {
@@ -528,6 +529,8 @@
       cycleMap: {},
       currentTab: 'meetings',
       activeMeetingId: null,
+      activeModal: null,
+      lightboxOpen: false,
       // フォーム一時画像データ
       meetingPhotoBase64: null,
       meetingPhotoExistingUrl: '',
@@ -802,11 +805,11 @@
       renderHeaderStats();
       renderMeetingsTab();
       renderMembersTab();
-      switchTab(state.currentTab, false);
+      switchTab(state.currentTab, false, { skipHistory: true });
       if (state.activeMeetingId) {
         const exists = state.meetings.some(m => m.id === state.activeMeetingId);
         if (exists) {
-          renderMeetingDetail(state.activeMeetingId);
+          renderMeetingDetail(state.activeMeetingId, { skipHistory: true });
         } else {
           closeMeetingDetail();
         }
@@ -1062,9 +1065,10 @@
       container.innerHTML = headerHtml + `<div class="space-y-2.5">${listHtml}</div>` + inviteBannerHtml;
     }
 
-    function renderMeetingDetail(meetingId) {
+    function renderMeetingDetail(meetingId, opts = {}) {
       const m = state.meetings.find(item => item.id === meetingId);
       if (!m) return;
+      const wasOpen = state.activeMeetingId !== null;
       state.activeMeetingId = meetingId;
 
       const noExchange = isNoExchangeMeeting(m);
@@ -1258,18 +1262,135 @@
 
       document.getElementById('meetingDetailOverlay').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
+
+      if (!opts.skipHistory) {
+        if (opts.replaceHistory || wasOpen) {
+          replaceNavState({ meetingId, modal: null, lightbox: false });
+        } else {
+          pushNavState({ meetingId, modal: null, lightbox: false });
+        }
+      }
     }
 
-    function closeMeetingDetail() {
+    function hideMeetingDetailUI() {
       state.activeMeetingId = null;
       document.getElementById('meetingDetailOverlay').classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
     }
 
+    function closeMeetingDetail() {
+      hideMeetingDetailUI();
+      if (history.state && history.state.app === NAV_APP_KEY && history.state.depth > 0 &&
+          history.state.meetingId && !history.state.modal && !history.state.lightbox) {
+        history.back();
+      }
+    }
+
+    // =========================================================================
+    // ブラウザ履歴・Android戻るジェスチャー連携（History API）
+    // =========================================================================
+    function initHistoryNavigation() {
+      try {
+        history.replaceState({
+          app: NAV_APP_KEY,
+          depth: 0,
+          tab: 'meetings',
+          meetingId: null,
+          modal: null,
+          lightbox: false
+        }, '');
+      } catch (e) {}
+    }
+
+    function pushNavState(overrides = {}) {
+      try {
+        const cur = (history.state && history.state.app === NAV_APP_KEY)
+          ? history.state
+          : { depth: 0 };
+        history.pushState({
+          app: NAV_APP_KEY,
+          depth: (typeof cur.depth === 'number' ? cur.depth : 0) + 1,
+          tab: state.currentTab,
+          meetingId: state.activeMeetingId,
+          modal: state.activeModal,
+          lightbox: state.lightboxOpen,
+          ...overrides
+        }, '');
+      } catch (e) {}
+    }
+
+    function replaceNavState(overrides = {}) {
+      try {
+        const cur = (history.state && history.state.app === NAV_APP_KEY)
+          ? history.state
+          : { depth: 0 };
+        history.replaceState({
+          app: NAV_APP_KEY,
+          depth: typeof cur.depth === 'number' ? cur.depth : 0,
+          tab: state.currentTab,
+          meetingId: state.activeMeetingId,
+          modal: state.activeModal,
+          lightbox: state.lightboxOpen,
+          ...overrides
+        }, '');
+      } catch (e) {}
+    }
+
+    function hideAllModalsUI() {
+      hideUnpaidModalUI();
+      hideMapModalUI();
+      hideInviteModalUI();
+      hideMeetingFormUI();
+      hideMemberFormUI();
+      state.activeModal = null;
+    }
+
+    function applyNavState(nav) {
+      // 1. ライトボックス同期
+      if (!nav.lightbox && state.lightboxOpen) {
+        hideLightboxUI();
+      }
+
+      // 2. モーダル同期
+      if (!nav.modal) {
+        if (state.activeModal) hideAllModalsUI();
+      } else if (state.activeModal && state.activeModal !== nav.modal) {
+        hideAllModalsUI();
+      }
+
+      // 3. モアイ詳細オーバーレイ同期
+      if (nav.meetingId) {
+        if (state.activeMeetingId !== nav.meetingId) {
+          const exists = state.meetings.some(item => item.id === nav.meetingId);
+          if (exists) {
+            renderMeetingDetail(nav.meetingId, { skipHistory: true });
+          } else {
+            hideMeetingDetailUI();
+          }
+        }
+      } else if (state.activeMeetingId !== null) {
+        hideMeetingDetailUI();
+      }
+
+      // 4. タブ同期
+      const targetTab = nav.tab === 'members' ? 'members' : 'meetings';
+      if (state.currentTab !== targetTab) {
+        switchTab(targetTab, false, { skipHistory: true });
+      }
+    }
+
+    window.addEventListener('popstate', (e) => {
+      const nav = (e.state && e.state.app === NAV_APP_KEY)
+        ? e.state
+        : { tab: 'meetings', meetingId: null, modal: null, lightbox: false };
+      applyNavState(nav);
+    });
+
     // =========================================================================
     // タブ切替
     // =========================================================================
-    function switchTab(tab, scrollTop = true) {
+    function switchTab(tab, scrollTop = true, opts = {}) {
+      const prevTab = state.currentTab;
       state.currentTab = tab;
       document.getElementById('tabMeetings').classList.toggle('hidden', tab !== 'meetings');
       document.getElementById('tabMembers').classList.toggle('hidden', tab !== 'members');
@@ -1282,6 +1403,20 @@
         btn.classList.toggle('font-medium', !active);
       });
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (!opts.skipHistory && prevTab !== tab) {
+        if (tab === 'members') {
+          pushNavState({ tab: 'members', meetingId: null, modal: null, lightbox: false });
+        } else if (tab === 'meetings') {
+          if (history.state && history.state.app === NAV_APP_KEY && history.state.depth === 1 &&
+              history.state.tab === 'members' && !history.state.meetingId &&
+              !history.state.modal && !history.state.lightbox) {
+            history.back();
+          } else {
+            replaceNavState({ tab: 'meetings', meetingId: null, modal: null, lightbox: false });
+          }
+        }
+      }
     }
 
     // =========================================================================
@@ -1326,11 +1461,22 @@
         }).join('');
       }
 
+      state.activeModal = 'unpaid';
       document.getElementById('unpaidModal').classList.remove('hidden');
+      pushNavState({ modal: 'unpaid', lightbox: false });
+    }
+
+    function hideUnpaidModalUI() {
+      if (state.activeModal === 'unpaid') state.activeModal = null;
+      document.getElementById('unpaidModal').classList.add('hidden');
     }
 
     function closeUnpaidModal() {
-      document.getElementById('unpaidModal').classList.add('hidden');
+      hideUnpaidModalUI();
+      if (history.state && history.state.app === NAV_APP_KEY && history.state.depth > 0 &&
+          history.state.modal === 'unpaid' && !history.state.lightbox) {
+        history.back();
+      }
     }
 
     // =========================================================================
@@ -1347,12 +1493,23 @@
       document.getElementById('mapModalTitle').textContent = m.place || '場所未設定';
       document.getElementById('mapIframe').src = `https://maps.google.com/maps?q=${query}&output=embed&hl=ja`;
       document.getElementById('mapExternalLink').href = externalUrl;
+      state.activeModal = 'map';
       document.getElementById('mapModal').classList.remove('hidden');
+      pushNavState({ modal: 'map', lightbox: false });
+    }
+
+    function hideMapModalUI() {
+      if (state.activeModal === 'map') state.activeModal = null;
+      document.getElementById('mapModal').classList.add('hidden');
+      document.getElementById('mapIframe').src = '';
     }
 
     function closeMapModal() {
-      document.getElementById('mapModal').classList.add('hidden');
-      document.getElementById('mapIframe').src = '';
+      hideMapModalUI();
+      if (history.state && history.state.app === NAV_APP_KEY && history.state.depth > 0 &&
+          history.state.modal === 'map' && !history.state.lightbox) {
+        history.back();
+      }
     }
 
     async function copyTextToClipboard(text, successMsg) {
@@ -1426,7 +1583,9 @@
       document.getElementById('lineShareBtn').href = `https://line.me/R/share?text=${encodeURIComponent(msg)}`;
       selectGuideOS(detectDeviceOS());
       document.getElementById('pwaInstallPromptWrap').classList.toggle('hidden', !deferredInstallPrompt);
+      state.activeModal = 'invite';
       document.getElementById('inviteModal').classList.remove('hidden');
+      pushNavState({ modal: 'invite', lightbox: false });
 
       if (focusSection === 'guide') {
         setTimeout(() => {
@@ -1439,8 +1598,17 @@
       }
     }
 
-    function closeInviteModal() {
+    function hideInviteModalUI() {
+      if (state.activeModal === 'invite') state.activeModal = null;
       document.getElementById('inviteModal').classList.add('hidden');
+    }
+
+    function closeInviteModal() {
+      hideInviteModalUI();
+      if (history.state && history.state.app === NAV_APP_KEY && history.state.depth > 0 &&
+          history.state.modal === 'invite' && !history.state.lightbox) {
+        history.back();
+      }
     }
 
     function initLineBrowserBanner() {
@@ -1479,15 +1647,26 @@
     // =========================================================================
     function openLightbox(src, caption = '') {
       if (!src) return;
+      state.lightboxOpen = true;
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightboxCaption').textContent = caption;
       document.getElementById('lightboxModal').classList.remove('hidden');
+      pushNavState({ lightbox: true });
+    }
+
+    function hideLightboxUI() {
+      state.lightboxOpen = false;
+      document.getElementById('lightboxModal').classList.add('hidden');
+      document.getElementById('lightboxImg').src = '';
     }
 
     function closeLightbox(e) {
       if (e && e.target !== e.currentTarget) return;
-      document.getElementById('lightboxModal').classList.add('hidden');
-      document.getElementById('lightboxImg').src = '';
+      hideLightboxUI();
+      if (history.state && history.state.app === NAV_APP_KEY && history.state.depth > 0 &&
+          history.state.lightbox) {
+        history.back();
+      }
     }
 
     // =========================================================================
@@ -1619,11 +1798,22 @@
       document.getElementById('fPhotoInput').value = '';
       syncMeetingPhotoPreview();
       updateLinePreview();
+      state.activeModal = 'meetingForm';
       document.getElementById('meetingFormModal').classList.remove('hidden');
+      pushNavState({ modal: 'meetingForm', lightbox: false });
+    }
+
+    function hideMeetingFormUI() {
+      if (state.activeModal === 'meetingForm') state.activeModal = null;
+      document.getElementById('meetingFormModal').classList.add('hidden');
     }
 
     function closeMeetingForm() {
-      document.getElementById('meetingFormModal').classList.add('hidden');
+      hideMeetingFormUI();
+      if (history.state && history.state.app === NAV_APP_KEY && history.state.depth > 0 &&
+          history.state.modal === 'meetingForm' && !history.state.lightbox) {
+        history.back();
+      }
     }
 
     function syncMeetingPhotoPreview() {
@@ -1730,11 +1920,22 @@
       state.memberAvatarBase64 = null;
       document.getElementById('mAvatarInput').value = '';
       syncMemberAvatarPreview();
+      state.activeModal = 'memberForm';
       document.getElementById('memberFormModal').classList.remove('hidden');
+      pushNavState({ modal: 'memberForm', lightbox: false });
+    }
+
+    function hideMemberFormUI() {
+      if (state.activeModal === 'memberForm') state.activeModal = null;
+      document.getElementById('memberFormModal').classList.add('hidden');
     }
 
     function closeMemberForm() {
-      document.getElementById('memberFormModal').classList.add('hidden');
+      hideMemberFormUI();
+      if (history.state && history.state.app === NAV_APP_KEY && history.state.depth > 0 &&
+          history.state.modal === 'memberForm' && !history.state.lightbox) {
+        history.back();
+      }
     }
 
     function syncMemberAvatarPreview() {
@@ -1939,12 +2140,12 @@
         return;
       }
 
-      // 4. 未払いモーダルから詳細へジャンプ
+      // 4. 未払いモーダルから詳細へジャンプ（履歴を置換して戻るで元の画面へ直帰）
       const jumpBtn = e.target.closest('[data-jump-meeting]');
       if (jumpBtn) {
         const id = jumpBtn.dataset.jumpMeeting;
-        closeUnpaidModal();
-        renderMeetingDetail(id);
+        hideUnpaidModalUI();
+        renderMeetingDetail(id, { replaceHistory: true });
         return;
       }
 
@@ -1969,6 +2170,7 @@
     });
 
     // 初期読み込み実行
+    initHistoryNavigation();
     initLineBrowserBanner();
     loadData(false);
   </script>
