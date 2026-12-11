@@ -52,6 +52,27 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen select-none">
 
+  <!-- ==================== LINE内ブラウザ自動案内バー ==================== -->
+  <div id="lineBrowserBanner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-950 px-3.5 py-2.5 text-xs">
+    <div class="max-w-xl mx-auto flex items-start justify-between gap-2.5">
+      <div class="flex items-start gap-2 min-w-0">
+        <span class="shrink-0 w-5 h-5 rounded-full bg-amber-400 text-white font-black text-[11px] flex items-center justify-center mt-0.5">!</span>
+        <div class="min-w-0 space-y-1">
+          <p class="font-bold text-amber-950 leading-snug">ホーム画面に追加してアプリ化しよう</p>
+          <p id="lineBrowserBannerText" class="text-[11px] text-amber-900 leading-relaxed"></p>
+          <button type="button" onclick="openInviteModal('guide')"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500 text-white font-bold text-[11px] shadow-xs active:scale-95 transition">
+            詳しい手順を見る
+          </button>
+        </div>
+      </div>
+      <button type="button" id="closeLineBannerBtn" aria-label="案内を閉じる"
+        class="shrink-0 w-7 h-7 rounded-full text-amber-700 hover:bg-amber-200/60 flex items-center justify-center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== ヘッダー ==================== -->
   <header class="sticky top-0 z-30 bg-teal-600 text-white shadow-md safe-pt pb-3 px-4">
     <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
@@ -67,12 +88,20 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 shrink-0">
         <!-- 未払い合計タップ可能エリア -->
         <button id="unpaidSummaryBtn" type="button"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shadow-sm transition active:scale-95 bg-white/20 text-white">
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold shadow-sm transition active:scale-95 bg-white/20 text-white">
           <span id="unpaidDot" class="w-2 h-2 rounded-full bg-teal-200"></span>
           <span id="unpaidSummaryText">未払い確認中</span>
+        </button>
+
+        <!-- 招待・QRコードボタン -->
+        <button id="openInviteBtn" type="button" aria-label="仲間を招待・アプリ化" title="招待・アプリ化"
+          class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition active:scale-95">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
         </button>
 
         <!-- 手動同期ボタン -->
@@ -361,6 +390,106 @@
     </div>
   </div>
 
+  <!-- ==================== 招待・アプリ化モーダル ==================== -->
+  <div id="inviteModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl animate-slide-up">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+          </div>
+          <h2 class="text-base font-bold text-slate-800">仲間を招待・アプリ化</h2>
+        </div>
+        <button type="button" onclick="closeInviteModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="inviteModalBody" class="overflow-y-auto px-5 py-4 space-y-5 safe-pb">
+        <!-- Android Chrome用ワンタップインストールボタン（対応端末のみ自動表示） -->
+        <div id="pwaInstallPromptWrap" class="hidden p-3.5 rounded-2xl bg-teal-50 border border-teal-200 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-teal-900">このスマホにアプリを追加</p>
+            <p class="text-[11px] text-teal-700">1タップでホーム画面にアイコンを作成できます</p>
+          </div>
+          <button type="button" id="pwaInstallBtn"
+            class="shrink-0 px-3.5 py-2 rounded-xl bg-teal-600 text-white font-bold text-xs shadow-sm active:scale-95 transition">
+            追加する
+          </button>
+        </div>
+
+        <!-- QRコードエリア -->
+        <div class="bg-slate-50 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center text-center space-y-3">
+          <div>
+            <p class="text-xs font-bold text-teal-700">その場でスキャンして招待</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">モアイの席で仲間のスマホカメラを向けてもらうだけ！</p>
+          </div>
+          <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQMAAADf3OiLAAAABlBMVEX///8PFyqAptkDAAABk0lEQVR42u2YUY7DMAhEkXIAH8lXz5FyAEsszGDX2Vb9BjXIShu//CAYwBZ57LHfNnU79ZJDT1+XSPOtUYT7bzOi/O+rnbFfgje1DXs7rs5ln5vHtbhFBm/dV0HuIfrmX2KO/BrS9aJzKh/yLy+nvj3FXutd/3k5zcuSdI+VPT9U2bwcyaVMq1miOiJWgwt8Mv/sE0sxiwy0IlW4VSbPJkhksD75plbhBt2bhhYdyx2twjlNIMWCm0p2gSTnKKtCh6DyGDdGEb4cwhP9YQ5KJfigi2vEaDGuShEeDRlVFv3BHT0QtBIcavYqFc2N495WX5Nz+ofgdMwaevg6q3B2BgZkDqoh+hJ8zncK/9jrlF2uBGdNZUHlh/f4ZOfeGawm+WR0jtkoRivDV0MQzEcU93GbL1Jzc4iXE+wPgyrf9JGc7ypfUdr6c3a+7rdkDtfjdr7Pznm+Z3x4PwGVSBke9yuK84Hz++G+Bl/nY9myrBCfKu+zOPUynPkFTcSU6i7u83dqHvpe8yl3rv/1KS1/7LFftT8SeFO2hiCXggAAAABJRU5ErkJggg==" alt="モアイ帳QRコード" class="w-44 h-44" style="image-rendering: pixelated;" />
+          </div>
+          <p class="text-[11px] font-mono text-slate-500 break-all select-text">https://moai-tsuuchiman.github.io/moai-app/</p>
+        </div>
+
+        <!-- LINE共有・コピーボタン -->
+        <div class="space-y-2">
+          <p class="text-xs font-bold text-slate-700">LINEやメッセージで招待する</p>
+          <a id="lineShareBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="w-full py-3 px-4 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition">
+            <span class="px-1.5 py-0.5 rounded bg-white text-[#06C755] font-black text-[10px]">LINE</span>
+            LINEで招待メッセージを送る
+          </a>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="copyInviteTextBtn"
+              class="py-2.5 px-3 rounded-xl bg-teal-50 text-teal-700 border border-teal-200 font-bold text-xs active:scale-95 transition">
+              招待文をコピー
+            </button>
+            <button type="button" id="copyAppUrlBtn"
+              class="py-2.5 px-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition">
+              URLだけコピー
+            </button>
+          </div>
+        </div>
+
+        <!-- ホーム画面に追加（アプリ化）ガイド -->
+        <div id="inviteGuideSection" class="space-y-3 pt-1 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-slate-800">📱 アプリ化（ホーム画面に追加）手順</p>
+            <div class="inline-flex rounded-xl bg-slate-100 p-0.5 text-[11px] font-bold">
+              <button type="button" data-guide-os="ios"
+                class="guide-os-btn px-2.5 py-1 rounded-lg transition">iPhone</button>
+              <button type="button" data-guide-os="android"
+                class="guide-os-btn px-2.5 py-1 rounded-lg transition">Android</button>
+            </div>
+          </div>
+
+          <div id="guideIos" class="space-y-2 text-xs text-slate-700 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70">
+            <p class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5">
+              ※ LINEから開いた場合は、まず右下のメニューから「Safariで開く」を押してください。
+            </p>
+            <ol class="space-y-2 list-decimal list-inside leading-relaxed">
+              <li><span class="font-bold">Safari</span> でモアイ帳を開く</li>
+              <li>画面下にある <span class="font-bold">共有ボタン（□に↑）</span> をタップ</li>
+              <li>下にスクロールして <span class="font-bold text-teal-700">「ホーム画面に追加」</span> → 右上の <span class="font-bold">「追加」</span> をタップ</li>
+            </ol>
+          </div>
+
+          <div id="guideAndroid" class="hidden space-y-2 text-xs text-slate-700 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70">
+            <p class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5">
+              ※ LINEから開いた場合は、まず右上の「︙」から「他のブラウザで開く（Chrome）」を押してください。
+            </p>
+            <ol class="space-y-2 list-decimal list-inside leading-relaxed">
+              <li><span class="font-bold">Chrome</span> でモアイ帳を開く</li>
+              <li>画面右上の <span class="font-bold">メニュー（︙）</span> をタップ</li>
+              <li><span class="font-bold text-teal-700">「ホーム画面に追加」</span>（または「アプリをインストール」）→ <span class="font-bold">「インストール」</span> をタップ</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== 画像拡大ライトボックス ==================== -->
   <div id="lightboxModal" class="hidden fixed inset-0 z-[60] bg-black/92 flex flex-col items-center justify-center p-4 animate-fade" onclick="closeLightbox(event)">
     <div class="w-full max-w-2xl flex items-center justify-between text-white mb-3 safe-pt">
@@ -388,6 +517,7 @@
     // 設定（Google Apps Script ウェブアプリURL）
     // =========================================================================
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbx1kEvAr9eVtiPPFREMwtjEalQ96TANxkVx6cCvLorJcE6P1Gj1iEq5LyHoFpdNrZt66g/exec';
+    const APP_URL = 'https://moai-tsuuchiman.github.io/moai-app/';
 
     // アプリ状態
     const state = {
@@ -884,7 +1014,20 @@
         </div>
       `).join('');
 
-      container.innerHTML = headerHtml + `<div class="space-y-2.5">${listHtml}</div>`;
+      const inviteBannerHtml = `
+        <div class="mt-4 bg-gradient-to-br from-teal-50 to-emerald-50 rounded-3xl p-4 border border-teal-200/80 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-teal-900">モアイ仲間をアプリに招待</p>
+            <p class="text-[11px] text-teal-700 mt-0.5 leading-snug">QRコード表示・LINE招待文・ホーム画面への追加手順をまとめて確認できます</p>
+          </div>
+          <button type="button" onclick="openInviteModal()"
+            class="shrink-0 px-3.5 py-2.5 rounded-xl bg-teal-600 text-white font-bold text-xs shadow-sm active:scale-95 transition">
+            招待・QR
+          </button>
+        </div>
+      `;
+
+      container.innerHTML = headerHtml + `<div class="space-y-2.5">${listHtml}</div>` + inviteBannerHtml;
     }
 
     function renderMeetingDetail(meetingId) {
@@ -1170,24 +1313,124 @@
       document.getElementById('mapIframe').src = '';
     }
 
-    async function copyMapUrl() {
-      if (!state.currentMapUrl) return;
+    async function copyTextToClipboard(text, successMsg) {
+      if (!text) return;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(state.currentMapUrl);
+          await navigator.clipboard.writeText(text);
         } else {
           const ta = document.createElement('textarea');
-          ta.value = state.currentMapUrl;
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
           document.body.appendChild(ta);
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
         }
-        showToast('GoogleマップのURLをコピーしました');
+        showToast(successMsg);
       } catch (e) {
         showToast('コピーに失敗しました');
       }
     }
+
+    async function copyMapUrl() {
+      await copyTextToClipboard(state.currentMapUrl, 'GoogleマップのURLをコピーしました');
+    }
+
+    // =========================================================================
+    // 招待・アプリ化モーダル ＆ LINE内ブラウザ自動案内
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function getInviteMessageText() {
+      return (
+        `新しい「モアイ帳」アプリを作りました！\n` +
+        `毎回の場所・地図・写真・支払い状況が見れて、登録するとこのLINEにも自動で通知が来ます。\n\n` +
+        `▼ モアイ帳を開く\n` +
+        `${APP_URL}\n\n` +
+        `【スマホのホーム画面に追加してアプリ化する方法】\n` +
+        `※LINEの画面のままだと追加できないので、一度ブラウザで開いてください！\n\n` +
+        `■ iPhoneの人\n` +
+        `1. リンクを開く → 右下のメニューから「Safariで開く」\n` +
+        `2. 画面下の共有ボタン（□に↑）→「ホーム画面に追加」\n\n` +
+        `■ Androidの人\n` +
+        `1. リンクを開く → 右上の「︙」から「他のブラウザで開く（Chrome）」\n` +
+        `2. 右上の「︙」→「ホーム画面に追加」→「インストール」`
+      );
+    }
+
+    function detectDeviceOS() {
+      const ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+      return 'android';
+    }
+
+    function selectGuideOS(os) {
+      const isIos = os === 'ios';
+      document.getElementById('guideIos').classList.toggle('hidden', !isIos);
+      document.getElementById('guideAndroid').classList.toggle('hidden', isIos);
+      document.querySelectorAll('.guide-os-btn').forEach(btn => {
+        const active = btn.dataset.guideOs === os;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('text-teal-700', active);
+        btn.classList.toggle('shadow-xs', active);
+        btn.classList.toggle('text-slate-500', !active);
+      });
+    }
+
+    function openInviteModal(focusSection = null) {
+      const msg = getInviteMessageText();
+      document.getElementById('lineShareBtn').href = `https://line.me/R/share?text=${encodeURIComponent(msg)}`;
+      selectGuideOS(detectDeviceOS());
+      document.getElementById('pwaInstallPromptWrap').classList.toggle('hidden', !deferredInstallPrompt);
+      document.getElementById('inviteModal').classList.remove('hidden');
+
+      if (focusSection === 'guide') {
+        setTimeout(() => {
+          const el = document.getElementById('inviteGuideSection');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      } else {
+        const body = document.getElementById('inviteModalBody');
+        if (body) body.scrollTop = 0;
+      }
+    }
+
+    function closeInviteModal() {
+      document.getElementById('inviteModal').classList.add('hidden');
+    }
+
+    function initLineBrowserBanner() {
+      const ua = navigator.userAgent || '';
+      const isLineInApp = /Line\//i.test(ua);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      let dismissed = false;
+      try { dismissed = sessionStorage.getItem('moai_line_banner_closed') === '1'; } catch (e) {}
+
+      if (isLineInApp && !isStandalone && !dismissed) {
+        const os = detectDeviceOS();
+        const textEl = document.getElementById('lineBrowserBannerText');
+        if (os === 'ios') {
+          textEl.textContent = 'LINEのままでは追加できません。右下のメニューから「Safariで開く」→ 共有ボタン →「ホーム画面に追加」でアプリになります。';
+        } else {
+          textEl.textContent = 'LINEのままでは追加できません。右上の「︙」から「他のブラウザで開く（Chrome）」→「ホーム画面に追加」でアプリになります。';
+        }
+        document.getElementById('lineBrowserBanner').classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const wrap = document.getElementById('pwaInstallPromptWrap');
+      if (wrap) wrap.classList.add('hidden');
+      showToast('ホーム画面にモアイ帳を追加しました！');
+    });
 
     // =========================================================================
     // 画像拡大ライトボックス
@@ -1263,8 +1506,13 @@
     function updateLinePreview() {
       const date = document.getElementById('fDate').value || '未設定';
       const time = document.getElementById('fTime').value || '';
-      const place = document.getElementById('fPlace').value || '（お店の名前）';
-      const amount = Number(document.getElementById('fAmount').value) || 0;
+      const dateTimeText = [date, time].filter(Boolean).join(' ');
+      const placeRaw = document.getElementById('fPlace').value.trim();
+      const place = placeRaw || '（お店の名前）';
+      const mapUrlRaw = document.getElementById('fMapUrl').value.trim();
+      const mapLink = mapUrlRaw
+        ? mapUrlRaw
+        : (placeRaw ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeRaw)}` : '');
       const recipientId = document.getElementById('fRecipient').value;
       const recipient = getMemberById(recipientId);
       const memo = document.getElementById('fMemo').value.trim();
@@ -1272,13 +1520,21 @@
 
       const box = document.getElementById('linePreviewBox');
       box.classList.toggle('hidden', !sendLine);
-      box.textContent =
+
+      let preview =
         `【モアイ帳 更新通知】\n` +
-        `📅 日時：${date} ${time}\n` +
-        `📍 場所：${place}\n` +
-        `💰 モアイ代：¥${amount.toLocaleString('ja-JP')}\n` +
-        `👑 受取人：${recipient ? recipient.name : 'なし（やりとりなし）'}` +
-        (memo ? `\n📝 メモ：${memo}` : '');
+        `📅 日時：${dateTimeText}\n` +
+        `📍 場所：${place}`;
+      if (mapLink) {
+        preview += `\n🗺️ Googleマップ：${mapLink}`;
+      }
+      preview += `\n👑 受取人：${recipient ? recipient.name : 'なし（やりとりなし）'}`;
+      if (memo) {
+        preview += `\n📝 メモ：${memo}`;
+      }
+      preview += `\n\n📱 モアイ帳を開く\n${APP_URL}`;
+
+      box.textContent = preview;
     }
 
     function openMeetingForm(meetingId = null) {
@@ -1520,9 +1776,35 @@
     // イベントリスナー登録
     // =========================================================================
     document.getElementById('refreshBtn').addEventListener('click', () => loadData(true));
+    document.getElementById('openInviteBtn').addEventListener('click', () => openInviteModal());
     document.getElementById('unpaidSummaryBtn').addEventListener('click', openUnpaidModal);
     document.getElementById('openNewMeetingBtn').addEventListener('click', () => openMeetingForm());
     document.getElementById('mapCopyBtn').addEventListener('click', copyMapUrl);
+
+    document.getElementById('closeLineBannerBtn').addEventListener('click', () => {
+      document.getElementById('lineBrowserBanner').classList.add('hidden');
+      try { sessionStorage.setItem('moai_line_banner_closed', '1'); } catch (e) {}
+    });
+
+    document.getElementById('copyInviteTextBtn').addEventListener('click', () => {
+      copyTextToClipboard(getInviteMessageText(), '招待メッセージをコピーしました');
+    });
+
+    document.getElementById('copyAppUrlBtn').addEventListener('click', () => {
+      copyTextToClipboard(APP_URL, 'アプリのURLをコピーしました');
+    });
+
+    document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch (e) {}
+      deferredInstallPrompt = null;
+      document.getElementById('pwaInstallPromptWrap').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.guide-os-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectGuideOS(btn.dataset.guideOs));
+    });
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.nav));
@@ -1532,7 +1814,7 @@
     document.getElementById('memberForm').addEventListener('submit', handleMemberSubmit);
 
     // LINE通知プレビューのリアルタイム反映
-    ['fDate', 'fTime', 'fPlace', 'fAmount', 'fRecipient', 'fMemo', 'fSendLine'].forEach(id => {
+    ['fDate', 'fTime', 'fPlace', 'fMapUrl', 'fAmount', 'fRecipient', 'fMemo', 'fSendLine'].forEach(id => {
       document.getElementById(id).addEventListener('input', updateLinePreview);
       document.getElementById(id).addEventListener('change', updateLinePreview);
     });
@@ -1645,6 +1927,7 @@
     });
 
     // 初期読み込み実行
+    initLineBrowserBanner();
     loadData(false);
   </script>
 </body>
