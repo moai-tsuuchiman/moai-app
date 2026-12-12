@@ -477,11 +477,11 @@
 
           <div id="guideAndroid" class="hidden space-y-2 text-xs text-slate-700 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70">
             <p class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5">
-              ※ LINEから開いた場合は、まず右上の「︙」から「他のブラウザで開く（Chrome）」を押してください。
+              ※ LINEから開いた場合は、まず右下の「︙」から「デフォルトのブラウザで開く」を押してください。
             </p>
             <ol class="space-y-2 list-decimal list-inside leading-relaxed">
               <li><span class="font-bold">Chrome</span> でモアイ帳を開く</li>
-              <li>画面右上の <span class="font-bold">メニュー（︙）</span> をタップ</li>
+              <li>画面右下の <span class="font-bold">メニュー（︙）</span> をタップ</li>
               <li><span class="font-bold text-teal-700">「ホーム画面に追加」</span>（または「アプリをインストール」）→ <span class="font-bold">「インストール」</span> をタップ</li>
             </ol>
           </div>
@@ -1554,7 +1554,7 @@
         `1. リンクを開く → 右下のメニューから「Safariで開く」\n` +
         `2. 画面下の共有ボタン（□に↑）→「ホーム画面に追加」\n\n` +
         `■ Androidの人\n` +
-        `1. リンクを開く → 右上の「︙」から「他のブラウザで開く（Chrome）」\n` +
+        `1. リンクを開く → 右下の「︙」から「デフォルトのブラウザで開く」\n` +
         `2. 右上の「︙」→「ホーム画面に追加」→「インストール」`
       );
     }
@@ -1624,7 +1624,7 @@
         if (os === 'ios') {
           textEl.textContent = 'LINEのままでは追加できません。右下のメニューから「Safariで開く」→ 共有ボタン →「ホーム画面に追加」でアプリになります。';
         } else {
-          textEl.textContent = 'LINEのままでは追加できません。右上の「︙」から「他のブラウザで開く（Chrome）」→「ホーム画面に追加」でアプリになります。';
+          textEl.textContent = 'LINEのままでは追加できません。右下の「︙」から「デフォルトのブラウザで開く」→右上の「︙」から「ホーム画面に追加」でアプリになります。';
         }
         document.getElementById('lineBrowserBanner').classList.remove('hidden');
       }
@@ -1744,16 +1744,16 @@
 
       let preview =
         `【モアイ帳 更新通知】\n` +
-        `📅 日時：${dateTimeText}\n` +
-        `📍 場所：${place}`;
+        `日時：${dateTimeText}\n` +
+        `場所：${place}`;
       if (mapLink) {
-        preview += `\n🗺️ Googleマップ：${mapLink}`;
+        preview += `\nGoogleマップ：${mapLink}`;
       }
-      preview += `\n👑 受取人：${recipient ? recipient.name : 'なし（やりとりなし）'}`;
+      preview += `\n受取：${recipient ? recipient.name : 'なし（やりとりなし）'}`;
       if (memo) {
-        preview += `\n📝 メモ：${memo}`;
+        preview += `\nメモ：${memo}`;
       }
-      preview += `\n\n📱 モアイ帳を開く\n${APP_URL}`;
+      preview += `\n\nモアイ帳を開く\n${APP_URL}`;
 
       box.textContent = preview;
     }
